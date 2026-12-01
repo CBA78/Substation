@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Substation Academy — электроника от первых принципов</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3;
+    --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --bad:#f85149; --warn:#d29922;
+    --violet:#bc8cff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.6;}
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  /* ── NAV ── */
+  nav{position:sticky; top:0; z-index:50; background:rgba(13,17,23,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 20px; display:flex; gap:22px; align-items:center; flex-wrap:wrap;}
+  nav .logo{font-weight:800; font-size:1.05rem; color:var(--accent);}
+  nav a{color:var(--muted); font-size:.9rem;}
+  nav a:hover{color:var(--text); text-decoration:none;}
+  /* ── HERO ── */
+  header{position:relative; overflow:hidden; padding:70px 20px 50px; text-align:center; border-bottom:1px solid var(--border);}
+  #heroCanvas{position:absolute; inset:0; width:100%; height:100%; opacity:.5;}
+  header .inner{position:relative; z-index:2; max-width:860px; margin:0 auto;}
+  h1{font-size:clamp(1.8rem,4.5vw,3rem); font-weight:800; letter-spacing:-.02em;}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .tagline{color:var(--muted); font-size:1.05rem; margin:14px auto 26px; max-width:640px;}
+  .cta{display:inline-block; background:var(--accent); color:#04101f; font-weight:700; padding:12px 26px; border-radius:10px; margin:0 8px; transition:.2s;}
+  .cta:hover{filter:brightness(1.1); text-decoration:none; transform:translateY(-1px);}
+  .cta.ghost{background:transparent; color:var(--accent); border:1px solid var(--accent);}
+  .stats{display:flex; gap:28px; justify-content:center; margin-top:34px; flex-wrap:wrap;}
+  .stat b{display:block; font-size:1.5rem; color:var(--ok);}
+  .stat span{font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em;}
+  /* ── SECTIONS ── */
+  section{max-width:1080px; margin:0 auto; padding:54px 20px;}
+  h2{font-size:1.5rem; margin-bottom:6px;}
+  h2 .em{color:var(--accent);}
+  .lead{color:var(--muted); margin-bottom:28px; max-width:720px;}
+  /* ── VIDEO CARDS ── */
+  .videos{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;}
+  .vcard{background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:.2s;}
+  .vcard:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .vscreen{position:relative; background:#010409; aspect-ratio:16/9;}
+  .vscreen canvas{width:100%; height:100%; display:block;}
+  .vplay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(1,4,9,.35); cursor:pointer; transition:.2s;}
+  .vplay:hover{background:rgba(1,4,9,.15);}
+  .vplay .btn{width:62px; height:62px; border-radius:50%; background:rgba(88,166,255,.92); display:flex; align-items:center; justify-content:center;}
+  .vplay .btn::after{content:''; border-left:18px solid #04101f; border-top:11px solid transparent; border-bottom:11px solid transparent; margin-left:4px;}
+  .vplay.hide{opacity:0; pointer-events:none;}
+  .vmeta{padding:14px 16px;}
+  .vmeta h3{font-size:1rem; margin-bottom:4px;}
+  .vmeta p{font-size:.83rem; color:var(--muted);}
+  .vbar{height:4px; background:#21262d; position:relative;}
+  .vbar i{position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--accent); transition:width .1s linear;}
+  .vtime{position:absolute; right:8px; bottom:6px; font-size:.72rem; color:#c9d1d9; background:rgba(1,4,9,.7); padding:1px 7px; border-radius:6px; z-index:3;}
+  .vcap{position:absolute; left:0; right:0; bottom:0; padding:22px 12px 9px; background:linear-gradient(transparent,rgba(1,4,9,.92)); font-size:.85rem; text-align:center; min-height:56px; color:#e6edf3; z-index:2;}
+  /* ── LESSON GRID ── */
+  .lessons{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
+  .lcard{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; position:relative; transition:.2s;}
+  .lcard:hover{border-color:var(--violet); transform:translateY(-2px);}
+  .lcard .num{font-size:.75rem; color:var(--violet); font-weight:700; letter-spacing:.08em;}
+  .lcard h3{font-size:.98rem; margin:6px 0;}
+  .lcard p{font-size:.8rem; color:var(--muted);}
+  .lcard .tags{margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;}
+  .tag{font-size:.68rem; background:#21262d; color:var(--muted); padding:2px 8px; border-radius:99px;}
+  .tag.ready{background:#0f2e1a; color:var(--ok);}
+  /* ── CALCULATOR ── */
+  .calc{display:grid; grid-template-columns:1fr 1.3fr; gap:24px; background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:22px;}
+  @media(max-width:760px){.calc{grid-template-columns:1fr;}}
+  label{display:block; font-size:.83rem; color:var(--muted); margin:12px 0 4px;}
+  label b{float:right; color:var(--text); font-variant-numeric:tabular-nums;}
+  input[type=range]{width:100%; accent-color:var(--accent);}
+  #calcCanvas{width:100%; background:#010409; border:1px solid var(--border); border-radius:10px;}
+  .chips{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px;}
+  .chip{background:#010409; border:1px solid var(--border); border-radius:8px; padding:8px; text-align:center;}
+  .chip b{display:block; font-size:1.15rem; color:var(--ok); font-variant-numeric:tabular-nums;}
+  .chip span{font-size:.68rem; color:var(--muted); text-transform:uppercase;}
+  /* ── QUIZ ── */
+  .quizbox{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:22px; max-width:760px;}
+  .qq{font-weight:600; margin:18px 0 10px;}
+  .qq:first-child{margin-top:0;}
+  .qopts{display:grid; gap:8px;}
+  .qopt{background:#010409; border:1px solid var(--border); border-radius:8px; padding:10px 14px; cursor:pointer; text-align:left; color:var(--text); font-size:.92rem;}
+  .qopt:hover{border-color:var(--accent);}
+  .qopt.ok{border-color:var(--ok); background:#0f2e1a;}
+  .qopt.no{border-color:var(--bad); background:#2d1214;}
+  .qexp{display:none; font-size:.86rem; color:#c9d1d9; background:#010409; border-left:3px solid var(--accent); padding:10px 12px; border-radius:0 8px 8px 0; margin-top:8px;}
+  .qexp.show{display:block;}
+  /* ── WIKI GRAPH ── */
+  #wikiGraph{width:100%; height:420px; background:var(--panel); border:1px solid var(--border); border-radius:14px; cursor:grab;}
+  #wikiGraph:active{cursor:grabbing;}
+  .wiki-legend{font-size:.8rem; color:var(--muted); margin-top:10px;}
+  .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px;}
+  /* ── FOOTER ── */
+  footer{border-top:1px solid var(--border); padding:30px 20px; text-align:center; color:var(--muted); font-size:.83rem;}
+  footer code{background:#21262d; padding:2px 7px; border-radius:6px; color:var(--warn);}
+  .sec-split{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media(max-width:820px){.sec-split{grid-template-columns:1fr;}}
+  .filelist{list-style:none;}
+  .filelist li{padding:9px 12px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; background:var(--panel); font-size:.87rem; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+  .filelist li span{color:var(--muted); font-size:.78rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚡ Substation Academy</div>
+  <a href="#videos">🎬 Видео-объяснения</a>
+  <a href="#lessons">📚 Программа</a>
+  <a href="#calc">🎛 Калькулятор</a>
+  <a href="#quiz">🧪 Тест</a>
+  <a href="#wiki">🕸 Wiki</a>
+  <a href="#lesson01">📦 Урок 01</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header>
+  <canvas id="heroCanvas"></canvas>
+  <div class="inner">
+    <h1>Электроника <span>от первых принципов</span></h1>
+    <p class="tagline">Вечнозелёная база знаний + автоматический компилятор уроков.
+      Закон Ома через «воду в трубе», диагностика мультиметром, ноль платных сервисов.</p>
+    <a class="cta" href="#videos">Смотреть видео-уроки</a>
+    <a class="cta ghost" href="#lesson01">Открыть урок 01</a>
+    <div class="stats">
+      <div class="stat"><b>15</b><span>уроков в программе</span></div>
+      <div class="stat"><b>12</b><span>wiki-страниц</span></div>
+      <div class="stat"><b>4</b><span>источника raw</span></div>
+      <div class="stat"><b>100%</b><span>free &amp; open source</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ ВИДЕО-ОБЪЯСНЕНИЯ ═══════════ -->
+<section id="videos">
+  <h2>🎬 <span class="em">Видео-объяснения</span></h2>
+  <p class="lead">Три анимированных мини-ролика с субтитрами — работают прямо в браузере,
+    без YouTube и без API. Каждый можно поставить на паузу и перемотать.</p>
+  <div class="videos" id="videoGrid"></div>
+</section>
+
+<!-- ═══════════ ПРОГРАММА ═══════════ -->
+<section id="lessons">
+  <h2>📚 <span class="em">Программа курса</span> — от Ома до ремонта БП</h2>
+  <p class="lead">15 последовательных уроков: фундамент → динамика → практика → мастерство.
+    Собрано командой <code style="color:var(--warn)">PLAN</code> по текущей wiki.</p>
+  <div class="lessons" id="lessonGrid"></div>
+</section>
+
+<!-- ═══════════ КАЛЬКУЛЯТОР ═══════════ -->
+<section id="calc">
+  <h2>🎛 <span class="em">Живой калькулятор</span> — делитель напряжения</h2>
+  <p class="lead">Тяни ползунки — точки тока бегут быстрее, график перерисовывается в реальном времени.
+    Это тот же движок, что в тренажёре урока 01.</p>
+  <div class="calc">
+    <div>
+      <label>Напряжение U <b id="lU">12.0 В</b></label>
+      <input type="range" id="rU" min="1" max="24" step="0.1" value="12">
+      <label>R1 <b id="lR1">1000 Ω</b></label>
+      <input type="range" id="rR1" min="100" max="10000" step="100" value="1000">
+      <label>R2 <b id="lR2">330 Ω</b></label>
+      <input type="range" id="rR2" min="100" max="10000" step="10" value="330">
+      <div class="chips">
+        <div class="chip"><b id="cI">9.02</b><span>I, мА</span></div>
+        <div class="chip"><b id="cV1">9.02</b><span>U_R1, В</span></div>
+        <div class="chip"><b id="cV2">2.98</b><span>U_R2, В</span></div>
+      </div>
+    </div>
+    <div><canvas id="calcCanvas" width="640" height="380"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════ ТЕСТ ═══════════ -->
+<section id="quiz">
+  <h2>🧪 <span class="em">Практический тест</span> — 4 задачи с разбором</h2>
+  <p class="lead">После каждого ответа — объяснение логики. Без заучивания: только понимание.</p>
+  <div class="quizbox" id="quizBox"></div>
+</section>
+
+<!-- ═══════════ WIKI ГРАФ ═══════════ -->
+<section id="wiki">
+  <h2>🕸 <span class="em">Карта знаний</span> — интерактивная wiki</h2>
+  <p class="lead">Каждый узел — страница из <code>wiki/</code>. Тяни мышкой, точки дрейфуют.
+    Цвет = слой: концепции / компоненты / диагностика.</p>
+  <canvas id="wikiGraph"></canvas>
+  <div class="wiki-legend">
+    <span class="dot" style="background:#58a6ff"></span>concepts
+    <span class="dot" style="background:#d29922"></span>components
+    <span class="dot" style="background:#f85149"></span>diagnostics
+    &nbsp;·&nbsp; двусторонние связи <code>[[ссылки]]</code> собраны автоматически при INGEST
+  </div>
+</section>
+
+<!-- ═══════════ ФАЙЛЫ УРОКА 01 ═══════════ -->
+<section id="lesson01">
+  <h2>📦 <span class="em">Урок 01 готов целиком</span> — 6 файлов</h2>
+  <p class="lead">Полный комплект по пайплайну <code style="color:var(--warn)">BUILD 01</code>:
+    конспект, Falstad-нетлист, автономный тренажёр, Manim-скрипт, сценарий озвучки и сборщик MP3.</p>
+  <div class="sec-split">
+    <ul class="filelist">
+      <li><a href="../course/lesson_01_zakon_oma/01_theory.md">01_theory.md</a><span>конспект + карта диагностики</span></li>
+      <li><a href="../course/lesson_01_zakon_oma/02_interactive_sim.txt">02_interactive_sim.txt</a><span>Falstad CircuitJS1 · Import From Text</span></li>
+      <li><a href="../course/lesson_01_zakon_oma/03_simulator_app.html">03_simulator_app.html</a><span>автономный веб-тренажёр</span></li>
+    </ul>
+    <ul class="filelist">
+      <li><a href="../course/lesson_01_zakon_oma/04_video_manim.py">04_video_manim.py</a><span>manim -pql LessonScene</span></li>
+      <li><a href="../course/lesson_01_zakon_oma/05_voiceover.md">05_voiceover.md</a><span>таймкоды дикторского текста</span></li>
+      <li><a href="../course/lesson_01_zakon_oma/build_audio.py">build_audio.py</a><span>edge-tts · ru-RU-DmitryNeural</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Substation Academy · LLM Knowledge Base по методологии Карпати ·
+  Zero-Cost: Falstad · Wokwi · Vanilla JS · Manim · edge-tts ·
+  raw → wiki → <code>outputs/course</code>
+</footer>
+
+<script>
+"use strict";
+/* ═══════════════ HERO: бегущие электроны по трассе ═══════════════ */
+(function(){
+  const cv=document.getElementById('heroCanvas'), g=cv.getContext('2d');
+  let W,H,electrons=[];
+  function size(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  size(); addEventListener('resize',size);
+  // сетка «платы» + несколько траекторий
+  const routes=[];
+  function mkRoutes(){
+    routes.length=0;
+    for(let i=0;i<5;i++){
+      const y=H*(0.15+0.18*i), pts=[];
+      let x=-40;
+      while(x<W+80){
+        pts.push([x,y+(Math.random()*40-20)]);
+        x+=90+Math.random()*130;
+      }
+      routes.push(pts);
+    }
+  }
+  mkRoutes(); addEventListener('resize',mkRoutes);
+  for(let i=0;i<46;i++) electrons.push({r:Math.random()*5|0, t:Math.random(), sp:0.0006+Math.random()*0.0016});
+  function ptAt(pts,t){
+    const segs=pts.length-1, f=t*segs, i=Math.min(segs-1,f|0), k=f-i;
+    return [pts[i][0]+(pts[i+1][0]-pts[i][0])*k, pts[i][1]+(pts[i+1][1]-pts[i][1])*k];
+  }
+  function loop(){
+    g.clearRect(0,0,W,H);
+    g.strokeStyle='rgba(88,166,255,.14)'; g.lineWidth=1.5;
+    routes.forEach(pts=>{ g.beginPath(); pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.stroke(); });
+    electrons.forEach(e=>{
+      e.t+=e.sp; if(e.t>1)e.t=0;
+      const p=ptAt(routes[e.r],e.t);
+      const gr=g.createRadialGradient(p[0],p[1],0,p[0],p[1],7);
+      gr.addColorStop(0,'rgba(63,185,80,.95)'); gr.addColorStop(1,'rgba(63,185,80,0)');
+      g.fillStyle=gr; g.beginPath(); g.arc(p[0],p[1],7,0,7); g.fill();
+      g.fillStyle='#3fb950'; g.beginPath(); g.arc(p[0],p[1],2.2,0,7); g.fill();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ═══════════════ ВИДЕО-ПЛЕЕРЫ (canvas-ролики с субтитрами) ═══════════════ */
+const VIDEOS=[
+ {id:'ohm', title:'Закон Ома за 60 секунд', desc:'Давление, узкое место и расход воды — вся формула I=U/R',
+  dur:60, caps:[
+    [0,'Напряжение — это «давление» в цепи.'],
+    [7,'Сопротивление — узкое место в трубе.'],
+    [15,'Ток — то, что в итоге потечёт. I = U / R.'],
+    [25,'12 В на 1 кОм = 12 мА. Считается мгновенно.'],
+    [35,'Убери напряжение — тока нет. Замкни сопротивление — ток рванёт.'],
+    [46,'Мультиметр в режиме A подключается В РАЗРЫВ цепи.'],
+    [54,'А в режиме Ω — только на обесточенной схеме.']]},
+ {id:'rc', title:'Конденсатор заряжается по экспоненте', desc:'τ = R × C: 63% за одну постоянную времени',
+  dur:60, caps:[
+    [0,'Конденсатор — водоём. Ток заряда ограничен R.'],
+    [8,'Напряжение растёт не мгновенно — по экспоненте.'],
+    [17,'Постоянная времени τ = R × C.'],
+    [25,'За τ конденсатор проходит 63.2% пути.'],
+    [34,'За 5τ — 99.3%. Процесс можно считать завершённым.'],
+    [44,'Мультиметр покажет ползущие цифры: 2.3 … 4.1 … 5.0 В.'],
+    [53,'Напряжение «не копится»? Ищи утечку — вздутие электролита.']]},
+ {id:'pwm', title:'ШИМ: энергия в доле времени', desc:'Скважность 25% / 50% / 75% и осциллограммы',
+  dur:60, caps:[
+    [0,'Кран открыт 1 секунду из 10 — ведро получит 10%.'],
+    [9,'Среднее напряжение = доля открытого времени × амплитуда.'],
+    [19,'Это и есть скважность: d = t_открыт / T.'],
+    [28,'На осциллографе — прямоугольники. 25% … 50% … 75%.'],
+    [40,'После RC-фильтра пила превращается в ровный DC.'],
+    [50,'Так работает любой импульсный блок питания.'],
+    [56,'Следующий шаг — топология Buck. Урок 07.']]}
+];
+(function(){
+  const grid=document.getElementById('videoGrid');
+  VIDEOS.forEach(v=>{
+    const card=document.createElement('div'); card.className='vcard';
+    card.innerHTML=`<div class="vscreen">
+        <canvas width="480" height="270"></canvas>
+        <div class="vtime">0:00 / 1:00</div>
+        <div class="vcap">▶ Нажмите, чтобы смотреть</div>
+        <div class="vplay"><div class="btn"></div></div>
+      </div>
+      <div class="vbar"><i></i></div>
+      <div class="vmeta"><h3>${v.title}</h3><p>${v.desc}</p></div>`;
+    grid.appendChild(card);
+    setupPlayer(v, card);
+  });
+
+  function setupPlayer(v, card){
+    const cv=card.querySelector('canvas'), g=cv.getContext('2d');
+    const play=card.querySelector('.vplay'), cap=card.querySelector('.vcap');
+    const bar=card.querySelector('.vbar i'), time=card.querySelector('.vtime');
+    let t=0, playing=false, last=0, raf=null;
+    play.onclick=()=>{ playing?pause():resume(); };
+    card.querySelector('.vbar').onclick=e=>{
+      const r=e.currentTarget.getBoundingClientRect();
+      t=((e.clientX-r.left)/r.width)*v.dur; draw(); };
+    function resume(){ playing=true; play.classList.add('hide'); last=performance.now(); raf=requestAnimationFrame(step); }
+    function pause(){ playing=false; play.classList.remove('hide'); cancelAnimationFrame(raf); }
+    function step(now){ if(!playing)return; t+=(now-last)/1000; last=now;
+      if(t>=v.dur){ t=v.dur; draw(); pause(); t=0; setTimeout(draw,600); return; }
+      draw(); raf=requestAnimationFrame(step); }
+    function fmt(s){ return (s/60|0)+':'+String(s%60|0).padStart(2,'0'); }
+    function draw(){
+      const W=cv.width, H=cv.height;
+      g.fillStyle='#010409'; g.fillRect(0,0,W,H);
+      if(v.id==='ohm') drawOhm(g,W,H,t,v.dur);
+      if(v.id==='rc')  drawRC(g,W,H,t,v.dur);
+      if(v.id==='pwm') drawPWM(g,W,H,t,v.dur);
+      // субтитр
+      let cur=v.caps[0][1];
+      for(const [s,txt] of v.caps) if(t>=s) cur=txt;
+      cap.textContent=cur;
+      bar.style.width=(t/v.dur*100)+'%';
+      time.textContent=fmt(t)+' / '+fmt(v.dur);
+    }
+    draw();
+  }
+
+  /* — сцена 1: закон ома — */
+  function drawOhm(g,W,H,t,dur){
+    const k=t/dur;
+    // батарейка слева
+    g.strokeStyle='#58a6ff'; g.lineWidth=3;
+    g.beginPath(); g.moveTo(60,H/2-26); g.lineTo(60,H/2+26); g.stroke();
+    g.lineWidth=6; g.beginPath(); g.moveTo(74,H/2-14); g.lineTo(74,H/2+14); g.stroke();
+    g.lineWidth=3;
+    g.fillStyle='#58a6ff'; g.font='14px sans-serif';
+    g.fillText('+',84,H/2-16); g.fillText('−',84,H/2+26);
+    g.fillText('12 В',24,H/2+58);
+    // контур
+    g.strokeStyle='#484f58'; g.lineWidth=2;
+    g.beginPath(); g.moveTo(60,H/2-26); g.lineTo(140,H/2-26);
+    g.lineTo(160,H/2-44); g.lineTo(200,H/2-8); g.lineTo(240,H/2-44);
+    g.lineTo(280,H/2-8); g.lineTo(300,H/2-26); g.lineTo(420,H/2-26);
+    g.lineTo(420,H/2+26); g.lineTo(60,H/2+26); g.stroke();
+    g.fillStyle='#d29922'; g.font='15px sans-serif'; g.fillText('R = 1 кОм',185,H/2-56);
+    // электроны
+    const n=8, per=3.4;
+    for(let i=0;i<n;i++){
+      const tt=((t/per)+i/n)%1;
+      const x=60+tt*(420-60);
+      let y;
+      if(x<140)y=H/2-26;
+      else if(x<300)y=H/2-26+Math.sin((x-140)/160*Math.PI)*-14;
+      else y=H/2-26;
+      const yy = x>420? H/2+26 : (tt>0.5? H/2+26 : y);
+      const px =60+tt*360, py = tt<0.5? H/2-26 : H/2+26;
+      g.fillStyle='#3fb950'; g.beginPath(); g.arc(px,py,4,0,7); g.fill();
+    }
+    // результат
+    if(k>0.4){
+      g.fillStyle='#3fb950'; g.font='bold 17px sans-serif';
+      g.fillText('I = 12 В / 1000 Ω = 12 мА',120,H-34);
+    }
+  }
+
+  /* — сцена 2: заряд RC — */
+  function drawRC(g,W,H,t,dur){
+    const pad=44, w=W-pad*2, h=H-pad*2;
+    // оси
+    g.strokeStyle='#30363d'; g.lineWidth=1; g.strokeRect(pad,pad,w,h);
+    g.fillStyle='#8b949e'; g.font='11px sans-serif';
+    g.fillText('Uc',8,18); g.fillText('t',W-14,H-12); g.fillText('5 В',8,pad+8);
+    // 63.2%
+    const y63=pad+h*(1-0.632);
+    g.strokeStyle='#d29922'; g.setLineDash([5,4]);
+    g.beginPath(); g.moveTo(pad,y63); g.lineTo(pad+w,y63); g.stroke(); g.setLineDash([]);
+    g.fillStyle='#d29922'; g.fillText('63.2% = τ',pad+w-78,y63-6);
+    // экспонента: сдвиг по времени, чтобы заряд «шёл» в лупе
+    const tau=3.2, local=(t% (tau*2.2));
+    g.strokeStyle='#58a6ff'; g.lineWidth=2.5; g.beginPath();
+    for(let i=0;i<=120;i++){
+      const x=i/120, tt=x*tau*2.2;
+      const v=tt<=local? 1-Math.exp(-tt/tau) : null;
+      if(v===null) break;
+      const px=pad+x*w, py=pad+h*(1-v);
+      i?g.lineTo(px,py):g.moveTo(px,py);
+    }
+    g.stroke();
+    // маркер текущего значения
+    const vNow=1-Math.exp(-local/tau);
+    g.fillStyle='#3fb950'; g.beginPath();
+    g.arc(pad+(local/(tau*2.2))*w, pad+h*(1-vNow),5,0,7); g.fill();
+    if(t>8){
+      g.fillStyle='#e6edf3'; g.font='13px sans-serif';
+      g.fillText('τ = R × C',pad+10,pad+20);
+      g.fillText('Uc(t) = 5 · (1 − e^(−t/τ))',pad+10,pad+40);
+    }
+  }
+
+  /* — сцена 3: ШИМ — */
+  function drawPWM(g,W,H,t,dur){
+    const pad=40, w=W-pad*2;
+    // последовательная смена скважности
+    const phases=[[0.25,'d = 25%'],[0.5,'d = 50%'],[0.75,'d = 75%']];
+    const idx=Math.min(2,Math.floor(t/20)), d=phases[idx][0];
+    const y0=H*0.62, amp=H*0.34, T=90;
+    // прямоугольник
+    g.strokeStyle='#58a6ff'; g.lineWidth=3; g.beginPath();
+    let x=pad, up=false;
+    g.moveTo(pad,y0);
+    while(x<pad+w){
+      const on=d*T, off=(1-d)*T;
+      g.lineTo(x, up? y0-amp : y0);
+      x+= up? on : off;
+      up=!up;
+    }
+    g.stroke();
+    // средняя линия
+    g.strokeStyle='#3fb950'; g.setLineDash([6,5]); g.lineWidth=2;
+    const yAvg=y0-amp*d;
+    g.beginPath(); g.moveTo(pad,yAvg); g.lineTo(pad+w,yAvg); g.stroke(); g.setLineDash([]);
+    g.fillStyle='#3fb950'; g.font='13px sans-serif';
+    g.fillText('среднее = d × A',pad+w-130,yAvg-8);
+    // метки
+    g.fillStyle='#d29922'; g.font='bold 16px sans-serif';
+    g.fillText(phases[idx][1],pad,26);
+    g.fillStyle='#8b949e'; g.font='12px sans-serif';
+    g.fillText('осциллограф на свич-ноде',pad,y0+26);
+    g.fillText('T',pad+w-12,y0+26);
+  }
+})();
+
+/* ═══════════════ ПРОГРАММА УРОКОВ ═══════════════ */
+const LESSONS=[
+ ['01','Закон Ома: от крана до мультиметра','I=U/R, режимы прибора, карта обрыв/КЗ',['wiki','sim','manim'],true],
+ ['02','Конденсатор: τ = RC','Экспонента заряда, 63% за τ, живые показания',['wiki'],false],
+ ['03','Диод: клапан и проверка','Режим диода, 0.2–0.3 В Шоттки, пробой',['wiki'],false],
+ ['04','MOSFET: ключ на напряжении','Vgs, R_ds(on), потери I²R',['wiki'],false],
+ ['05','Индуктивность: ток не любит рывков','Обратный ход тока, freewheel',['wiki'],false],
+ ['06','ШИМ: энергия в доле времени','Скважность, осциллограммы 25/50/75%',['wiki'],false],
+ ['07','Топология Buck','12В → 5В: ключ, диод, L, C',['wiki'],false],
+ ['08','Даташит TPS54560 вживую','Чтение спецификации, защиты hiccup/UVLO',['wiki'],false],
+ ['09','Драйвер затвора и Cboot','Почему SW мёртвый',['wiki'],false],
+ ['10','Электролиты: ESR и пульсации','Вздутие, «пила» на осциллографе',['wiki'],false],
+ ['11','Осциллограф: читаем БП','Галерея осциллограмм исправного/битого',['wiki'],false],
+ ['12','Тепло и радиаторы','Откуда берутся ватты в ключе',['wiki'],false],
+ ['13','Методика: обход сверху вниз','Предохранитель → диод → ключ → драйвер',['wiki'],false],
+ ['14','Практикум: чиним мёртвый БП','Разбор треда по шагам диагностики',['wiki'],false],
+ ['15','Финал: собери свой БП','Проект с защитами',['wiki'],false],
+];
+(function(){
+  const root=document.getElementById('lessonGrid');
+  LESSONS.forEach(([n,title,desc,tags,ready])=>{
+    const d=document.createElement('div'); d.className='lcard';
+    d.innerHTML=`<div class="num">УРОК ${n}</div><h3>${title}</h3><p>${desc}</p>
+      <div class="tags">${tags.map(t=>`<span class="tag${ready?' ready':''}">${t}</span>`).join('')}
+      ${ready?'<span class="tag ready">BUILD ✓</span>':''}</div>`;
+    root.appendChild(d);
+  });
+})();
+
+/* ═══════════════ КАЛЬКУЛЯТОР ═══════════════ */
+(function(){
+  const cv=document.getElementById('calcCanvas'), g=cv.getContext('2d');
+  let phase=0;
+  function update(){
+    const U=+rU.value, R1=+rR1.value, R2=+rR2.value;
+    lU.textContent=U.toFixed(1)+' В'; lR1.textContent=R1+' Ω'; lR2.textContent=R2+' Ω';
+    const I=U/(R1+R2);
+    cI.textContent=(I*1000).toFixed(2);
+    cV1.textContent=(I*R1).toFixed(2);
+    cV2.textContent=(I*R2).toFixed(2);
+    draw(U,R1,R2,I);
+  }
+  function zig(x1,y1,x2,y2){
+    g.strokeStyle='#d29922'; g.lineWidth=2.5; g.beginPath(); g.moveTo(x1,y1);
+    const n=8, hor=Math.abs(y2-y1)<Math.abs(x2-x1);
+    for(let i=1;i<n;i++){
+      const t=i/n, x=x1+(x2-x1)*t, y=y1+(y2-y1)*t, off=i%2?-7:7;
+      hor? g.lineTo(x,y+off) : g.lineTo(x+off,y);
+    }
+    g.lineTo(x2,y2); g.stroke();
+  }
+  function draw(U,R1,R2,I){
+    const W=cv.width, H=cv.height;
+    g.fillStyle='#010409'; g.fillRect(0,0,W,H);
+    // контур
+    const L=70,R=W-70,T=70,B=H-70;
+    g.strokeStyle='#484f58'; g.lineWidth=2;
+    g.beginPath(); g.moveTo(L,B); g.lineTo(L,T); g.lineTo(R,T); g.lineTo(R,B); g.lineTo(L,B); g.stroke();
+    // батарейка
+    g.strokeStyle='#58a6ff'; g.lineWidth=3;
+    g.beginPath(); g.moveTo(L-14,(T+B)/2-20); g.lineTo(L+14,(T+B)/2-20); g.stroke();
+    g.lineWidth=7; g.beginPath(); g.moveTo(L-5,(T+B)/2-12); g.lineTo(L-5,(T+B)/2+12); g.stroke();
+    g.lineWidth=3; g.beginPath(); g.moveTo(L+8,(T+B)/2-6); g.lineTo(L+8,(T+B)/2+6); g.stroke();
+    g.fillStyle='#58a6ff'; g.font='13px sans-serif'; g.fillText(U.toFixed(1)+' В',L-26,(T+B)/2+44);
+    // R1 сверху, R2 справа
+    zig(L+90,T,R-90,T);
+    g.fillStyle='#d29922'; g.fillText('R1 = '+R1+' Ω',W/2-40,T-16);
+    zig(R,(T+90),R,(B-90));
+    g.save(); g.translate(R+34,H/2+40); g.rotate(-Math.PI/2);
+    g.fillText('R2 = '+R2+' Ω',0,0); g.restore();
+    // электроны — скорость ∝ ток
+    phase=(phase+Math.min(6,I*500+0.8))%36;
+    g.fillStyle='#3fb950';
+    const pts=[]; // периметр
+    const per=[[L,B],[L,T],[R,T],[R,B],[L,B]];
+    let total=0; const segs=[];
+    for(let i=0;i<4;i++){
+      const a=per[i],b=per[i+1], d=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      segs.push({a,b,d,len:total}); total+=d;
+    }
+    for(let s=0;s<total;s+=36){
+      const p=(s+phase)%total;
+      let sg=segs[0];
+      for(const x of segs){ if(p>=x.len&&p<x.len+x.d){sg=x;break;} }
+      const k=(p-sg.len)/sg.d;
+      const x=sg.a[0]+(sg.b[0]-sg.a[0])*k, y=sg.a[1]+(sg.b[1]-sg.a[1])*k;
+      g.beginPath(); g.arc(x,y,3.5,0,7); g.fill();
+    }
+    g.fillStyle='#3fb950'; g.font='bold 14px sans-serif';
+    g.fillText('I = '+(I*1000).toFixed(2)+' мА',L+110,B+34);
+  }
+  ['rU','rR1','rR2'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+  update();
+  setInterval(()=>draw(+rU.value,+rR1.value,+rR2.value,+rU.value/(+rR1.value+ +rR2.value)),60);
+})();
+
+/* ═══════════════ ТЕСТ ═══════════════ */
+const QZ=[
+ {q:'1. Батарейка 9 В, резистор 470 Ом. Ток в цепи?',
+  o:['19.1 мА','4.23 А','0.052 мА','90 мА'], a:0,
+  e:'I = U/R = 9/470 ≈ 0.0191 А = 19.1 мА.'},
+ {q:'2. Режим Ω показывает «OL». Диагноз?',
+  o:['КЗ (0 Ом)','Обрыв','Перегрузка прибора','AC-сигнал'], a:1,
+  e:'OL = out of limits ≈ ∞ = обрыв. Напряжение «после» элемента нет — иди по карте симптомов.'},
+ {q:'3. 12В, R1=1к, R2=3к последовательно. U_R1 = ?',
+  o:['12 В','3 В','9 В','4 В'], a:1,
+  e:'Делитель: 12 · 1000/4000 = 3 В. На R2=3к — 9 В. Сумма = 12 В (Кирхгоф).'},
+ {q:'4. Нагрузка «просела» до 0.4 В от 5 В. Где КЗ?',
+  o:['В источнике','После источника, до нагрузки','Нагрузка оборвана','Это нормально'], a:1,
+  e:'КЗ съедает напряжение на себе. Оборванная нагрузка дала бы 5 В вхолостую.'}
+];
+(function(){
+  const root=document.getElementById('quizBox'); let score=0,done=0;
+  QZ.forEach((item,i)=>{
+    const wrap=document.createElement('div');
+    wrap.innerHTML=`<div class="qq">${item.q}</div>`;
+    const opts=document.createElement('div'); opts.className='qopts';
+    item.o.forEach((o,j)=>{
+      const b=document.createElement('button'); b.className='qopt'; b.textContent=o;
+      b.onclick=()=>{
+        if(wrap.dataset.d)return; wrap.dataset.d=1; done++;
+        if(j===item.a){b.classList.add('ok');score++;} else {b.classList.add('no');opts.children[item.a].classList.add('ok');}
+        const ex=document.createElement('div'); ex.className='qexp show';
+        ex.textContent=(j===item.a?'✅ ':'❌ ')+item.e; wrap.appendChild(ex);
+        if(done===QZ.length){
+          const fin=document.createElement('p'); fin.style.marginTop='14px';
+          fin.innerHTML=score===4
+            ?'<b style="color:#3fb950">🎉 4/4 — фундамент усвоен!</b>'
+            :'<b style="color:#d29922">Разбери ошибки выше и повтори.</b>';
+          root.appendChild(fin);
+        }
+      };
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts); root.appendChild(wrap);
+  });
+})();
+
+/* ═══════════════ WIKI-ГРАФ (физика + перетаскивание) ═══════════════ */
+(function(){
+  const cv=document.getElementById('wikiGraph'), g=cv.getContext('2d');
+  let W,H,drag=null, mouse={x:-1,y:-1};
+  const NODES=[
+   {id:'закон_ома',l:'закон_ома',s:'c'},{id:'rc',l:'rc_цепочка',s:'c'},
+   {id:'smps',l:'импульсный_БП',s:'c'},{id:'pwm',l:'широтно_ИМ',s:'c'},
+   {id:'pwm_alias',l:'широко_ИМ→',s:'c'},
+   {id:'tps',l:'tps54560',s:'k'},{id:'mos',l:'mosfet_n',s:'k'},{id:'diod',l:'диод_шоттки',s:'k'},
+   {id:'obryv',l:'обрыв_и_КЗ',s:'d'},{id:'vzdut',l:'вздутие_C',s:'d'},{id:'progrev',l:'прогрев_MOSFET',s:'d'},
+  ];
+  const EDGES=[['закон_ома','rc'],['закон_ома','smps'],['закон_ома','obryv'],['закон_ома','mos'],
+   ['rc','vzdut'],['rc','smps'],['rc','pwm'],['smps','pwm'],['smps','tps'],['smps','mos'],
+   ['smps','diod'],['smps','vzdut'],['smps','progrev'],['pwm','tps'],['pwm','pwm_alias'],
+   ['tps','mos'],['tps','obryv'],['mos','progrev'],['mos','obryv'],['diod','obryv'],
+   ['obryv','vzdut'],['obryv','progrev']];
+  const COL={c:'#58a6ff',k:'#d29922',d:'#f85149'};
+  function size(){ W=cv.width=cv.offsetWidth; H=cv.height=420;
+    NODES.forEach((n,i)=>{
+      if(n.x===undefined){
+        const a=i/NODES.length*Math.PI*2;
+        n.x=W/2+Math.cos(a)*(Math.min(W,H)*0.32);
+        n.y=H/2+Math.sin(a)*(Math.min(W,H)*0.32);
+        n.vx=n.vy=0;
+      }
+    });
+  }
+  size(); addEventListener('resize',size);
+  cv.addEventListener('mousedown',e=>{const r=cv.getBoundingClientRect();
+    mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
+    drag=NODES.find(n=>Math.hypot(n.x-mouse.x,n.y-mouse.y)<22)||null;});
+  addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();
+    mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;});
+  addEventListener('mouseup',()=>drag=null);
+  function step(){
+    // пружины
+    NODES.forEach(a=>{
+      let fx=0,fy=0;
+      NODES.forEach(b=>{ if(a===b)return;
+        const dx=a.x-b.x, dy=a.y-b.y, d2=Math.max(60,dx*dx+dy*dy), d=Math.sqrt(d2);
+        fx+=dx/d*1400/d2; fy+=dy/d*1400/d2;
+      });
+      fx+=(W/2-a.x)*0.004; fy+=(H/2-a.y)*0.004;
+      a.vx=(a.vx+fx)*0.86; a.vy=(a.vy+fy)*0.86;
+    });
+    EDGES.forEach(([i,j])=>{
+      const a=NODES.find(n=>n.id===i), b=NODES.find(n=>n.id===j);
+      const dx=b.x-a.x, dy=b.y-a.y, d=Math.max(1,Math.hypot(dx,dy)), f=(d-130)*0.01;
+      a.vx+=dx/d*f; a.vy+=dy/d*f; b.vx-=dx/d*f; b.vy-=dy/d*f;
+    });
+    NODES.forEach(n=>{ if(n===drag){n.x=mouse.x;n.y=mouse.y;n.vx=n.vy=0;return;}
+      n.x=Math.max(30,Math.min(W-30,n.x+n.vx)); n.y=Math.max(20,Math.min(H-20,n.y+n.vy));});
+    draw(); requestAnimationFrame(step);
+  }
+  function draw(){
+    g.clearRect(0,0,W,H);
+    g.strokeStyle='rgba(88,166,255,.28)'; g.lineWidth=1.4;
+    EDGES.forEach(([i,j])=>{
+      const a=NODES.find(n=>n.id===i), b=NODES.find(n=>n.id===j);
+      g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y); g.stroke();
+    });
+    NODES.forEach(n=>{
+      const hot=Math.hypot(n.x-mouse.x,n.y-mouse.y)<22;
+      g.fillStyle=COL[n.s]; g.globalAlpha=hot?1:.9;
+      g.beginPath(); g.arc(n.x,n.y,hot?11:8,0,7); g.fill(); g.globalAlpha=1;
+      g.fillStyle='#e6edf3'; g.font=(hot?'bold ':'')+'12px sans-serif';
+      g.textAlign='center'; g.fillText(n.l,n.x,n.y-14); g.textAlign='left';
+    });
+  }
+  step();
+})();
+</script>
+</body>
+</html>
