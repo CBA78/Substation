@@ -1,0 +1,40 @@
+appId: com.substation.app
+productName: Substation
+copyright: Copyright © 2026 Substation
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - '!dist/models/**'
+  - electron/**/*
+  - package.json
+# Модели распознавания (.tar.gz) кладутся рядом с приложением, вне asar
+extraResources:
+  - from: public/models
+    to: assets/models
+    filter:
+      - '**/*.tar.gz'
+      - '**/*.md'
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${productName}-${version}-win-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: Substation
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Utility
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+mac:
+  target:
+    - dmg
+  category: public.app-category.utilities
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
