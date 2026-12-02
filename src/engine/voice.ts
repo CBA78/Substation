@@ -215,7 +215,7 @@ class Stt {
     const url = resolveModelUrl(name);
     this.set({ modelUrl: url, message: `Загрузка модели ${name}…`, loading: true });
     if (!this.micSupported()) {
-      this.set({ loading: false, engine: 'none', ready: false, message: 'Микрофон недоступен в этом окружении' });
+      this.set({ loading: false, engine: 'none', ready: false, message: 'Нет доступа к микрофону (браузер или встроенная страница заблокировали). Разрешите микрофон в настройках сайта или откройте приложение в отдельной вкладке / десктоп-версии. Текстовый ввод работает.' });
       return;
     }
     if (!this.voskFailed && !this.voskModel) {

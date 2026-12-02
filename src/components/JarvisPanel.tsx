@@ -172,7 +172,7 @@ export function JarvisPanel({
             if (e.key === 'Enter') submit();
           }}
         />
-        <button className={`mic ${listening ? 'on' : ''}`} title={listening ? 'Остановить' : 'Говорить'} onClick={onToggleMic} disabled={!sttStatus.ready && sttStatus.engine === 'none' && !sttStatus.loading}>
+        <button className={`mic ${listening ? 'on' : ''}`} title={listening ? 'Остановить' : sttStatus.ready ? 'Говорить' : 'Говорить (микрофон пока недоступен — нажмите, чтобы узнать причину)'} onClick={onToggleMic}>
           {listening ? STOP : MIC_ON}
         </button>
         <button className="send" onClick={submit}>

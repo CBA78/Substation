@@ -22,7 +22,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 7000,
   },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
     environment: 'node',
   },
 });
