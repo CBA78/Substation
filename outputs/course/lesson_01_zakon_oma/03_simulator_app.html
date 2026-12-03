@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 01 · Закон Ома — тренажёр</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3;
+    --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --bad:#f85149; --warn:#d29922;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.55; padding:24px 16px 60px;}
+  .wrap{max-width:960px; margin:0 auto;}
+  h1{font-size:1.6rem; margin-bottom:4px;}
+  h2{font-size:1.15rem; margin:28px 0 12px; color:var(--accent);}
+  .sub{color:var(--muted); margin-bottom:24px; font-size:.92rem;}
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px;}
+  .row{display:flex; gap:24px; flex-wrap:wrap;}
+  .col{flex:1; min-width:280px;}
+  label{display:block; font-size:.85rem; color:var(--muted); margin:14px 0 4px;}
+  input[type=range]{width:100%; accent-color:var(--accent);}
+  .val{float:right; color:var(--text); font-weight:600; font-variant-numeric:tabular-nums;}
+  canvas{width:100%; background:#010409; border:1px solid var(--border); border-radius:8px; margin-top:12px;}
+  .out{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:16px;}
+  .chip{background:#010409; border:1px solid var(--border); border-radius:8px; padding:10px 12px; text-align:center;}
+  .chip .num{font-size:1.35rem; font-weight:700; color:var(--ok); font-variant-numeric:tabular-nums;}
+  .chip .lbl{font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;}
+  .warn{color:var(--warn);} .bad{color:var(--bad);}
+  /* quiz */
+  .q{border-top:1px solid var(--border); padding-top:16px; margin-top:16px;}
+  .q:first-of-type{border-top:none; margin-top:0; padding-top:0;}
+  .q p{font-weight:600; margin-bottom:10px;}
+  .opts{display:flex; flex-direction:column; gap:8px;}
+  .opt{background:#010409; border:1px solid var(--border); border-radius:8px; padding:10px 14px; cursor:pointer; text-align:left; color:var(--text); font-size:.95rem; transition:.15s;}
+  .opt:hover{border-color:var(--accent);}
+  .opt.correct{border-color:var(--ok); background:#0f2e1a;}
+  .opt.wrong{border-color:var(--bad); background:#2d1214;}
+  .expl{display:none; margin-top:10px; padding:12px 14px; border-left:3px solid var(--accent); background:#010409; border-radius:0 8px 8px 0; font-size:.9rem; color:#c9d1d9;}
+  .expl.show{display:block;}
+  .score{margin-top:16px; font-size:1rem; color:var(--muted);}
+  .score b{color:var(--ok); font-size:1.2rem;}
+  footer{color:var(--muted); font-size:.8rem; text-align:center; margin-top:32px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚡ Урок 01 · Закон Ома</h1>
+  <p class="sub">Калькулятор-визуализатор + практический тест. I = U / R — потяни ползунки и смотри, как живёт цепь.</p>
+
+  <!-- ===== КАЛЬКУЛЯТОР ===== -->
+  <div class="card">
+    <h2 style="margin-top:0">🎛 Интерактивный делитель напряжения</h2>
+    <div class="row">
+      <div class="col">
+        <label>Напряжение источника U <span class="val" id="vU">12.0 В</span></label>
+        <input type="range" id="U" min="1" max="24" step="0.1" value="12">
+        <label>Сопротивление R1 <span class="val" id="vR1">1000 Ом</span></label>
+        <input type="range" id="R1" min="100" max="10000" step="100" value="1000">
+        <label>Сопротивление R2 <span class="val" id="vR2">330 Ом</span></label>
+        <input type="range" id="R2" min="100" max="10000" step="10" value="330">
+      </div>
+      <div class="col">
+        <canvas id="circuit" width="420" height="260"></canvas>
+      </div>
+    </div>
+    <canvas id="graph" width="880" height="220"></canvas>
+    <div class="out">
+      <div class="chip"><div class="num" id="oI">9.02</div><div class="lbl">Ток I, мА</div></div>
+      <div class="chip"><div class="num" id="oV1">9.02</div><div class="lbl">U_R1, В</div></div>
+      <div class="chip"><div class="num" id="oV2">2.98</div><div class="lbl">U_R2, В</div></div>
+      <div class="chip"><div class="num" id="oP">0.108</div><div class="lbl">P_общ, Вт</div></div>
+    </div>
+    <p style="margin-top:12px; font-size:.85rem; color:var(--muted)" id="hint"></p>
+  </div>
+
+  <!-- ===== ТЕСТ ===== -->
+  <div class="card">
+    <h2 style="margin-top:0">🧪 Практический тест (4 задачи)</h2>
+    <div id="quiz"></div>
+    <div class="score">Результат: <b id="score">0</b> / 4</div>
+  </div>
+
+  <footer>Zero-Cost Stack · Vanilla JS · Falstad CircuitJS1 · Manim · edge-tts — см. 02_interactive_sim.txt и 04_video_manim.py</footer>
+</div>
+
+<script>
+"use strict";
+/* ================= КАЛЬКУЛЯТОР ================= */
+const $=id=>document.getElementById(id);
+function calc(){
+  const U=+$('U').value, R1=+$('R1').value, R2=+$('R2').value;
+  const Itot=U/(R1+R2);                 // А
+  const V1=Itot*R1, V2=Itot*R2, P=U*Itot;
+  $('vU').textContent=U.toFixed(1)+' В';
+  $('vR1').textContent=R1+' Ом';
+  $('vR2').textContent=R2+' Ом';
+  $('oI').textContent=(Itot*1000).toFixed(2);
+  $('oV1').textContent=V1.toFixed(2);
+  $('oV2').textContent=V2.toFixed(2);
+  $('oP').textContent=P.toFixed(3);
+  // подсказка-диагностика
+  const h=$('hint');
+  if(R2>R1*5){ h.className='warn'; h.textContent='⚠ R2 ≫ R1: почти всё напряжение «висит» на R2 — классический приём «почти обрыва» в диагностике.'; }
+  else if(Itot>0.05){ h.className='bad'; h.textContent='🔴 Ток > 50 мА: в реальной схеме резисторы 0.25 Вт закипят — проверь мощность P = I²R.'; }
+  else { h.className=''; h.textContent='✅ U_R1 + U_R2 = U источника (закон Кирхгофа). Сумма падений всегда равна источнику.'; }
+  drawCircuit(U,R1,R2,Itot);
+  drawGraph(U,R1,R2);
+}
+
+/* ---------- canvas: схема с бегущими точками тока ---------- */
+let phase=0;
+function drawCircuit(U,R1,R2,Itot){
+  const c=$('circuit'), g=c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height);
+  g.lineWidth=2; g.strokeStyle='#484f58';
+  // контур: источник слева, R1 сверху, R2 справа
+  const path=[[60,220],[60,40],[210,40],[210,40]]; 
+  g.beginPath();
+  g.moveTo(60,220); g.lineTo(60,40); g.lineTo(360,40); g.lineTo(360,220); g.lineTo(60,220);
+  g.stroke();
+  // батарейка
+  g.strokeStyle='#58a6ff'; g.lineWidth=3;
+  g.beginPath(); g.moveTo(46,140); g.lineTo(74,140); g.stroke();
+  g.beginPath(); g.moveTo(53,126); g.lineTo(53,154); g.stroke();
+  g.lineWidth=1.5;
+  g.beginPath(); g.moveTo(67,132); g.lineTo(67,148); g.stroke();
+  g.fillStyle='#58a6ff'; g.font='13px sans-serif'; g.fillText('+',80,136); g.fillText('−',80,158);
+  g.fillText(U.toFixed(1)+' В',12,196);
+  // R1 (горизонтальный сверху)
+  zig(g,120,40,240,40,'#d29922');
+  g.fillStyle='#d29922'; g.fillText('R1 = '+R1+' Ω',140,28);
+  // R2 (вертикаль справа)
+  zig(g,360,100,360,170,'#d29922');
+  g.save(); g.translate(392,150); g.rotate(-Math.PI/2);
+  g.fillStyle='#d29922'; g.fillText('R2 = '+R2+' Ω',0,0); g.restore();
+  // бегущие точки тока
+  const speed=Math.min(4, Itot*400+0.6);
+  phase=(phase+speed)%40;
+  g.fillStyle='#3fb950';
+  const total=[[60,220],[60,40],[360,40],[360,220]];
+  const segs=[];
+  let len=0;
+  for(let i=0;i<total.length-1;i++){
+    const a=total[i],b=total[i+1];
+    const d=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    segs.push({a,b,d,len}); len+=d;
+  }
+  for(let t=0;t<len;t+=40){
+    const p=(t+phase)%len;
+    let s=segs[0];
+    for(const sg of segs){ if(p>=sg.len && p<sg.len+sg.d){s=sg;break;} if(p<sg.len){s=sg;break;} }
+    const local=(p-s.len)/s.d;
+    const x=s.a[0]+(s.b[0]-s.a[0])*local, y=s.a[1]+(s.b[1]-s.a[1])*local;
+    g.beginPath(); g.arc(x,y,3.2,0,7); g.fill();
+  }
+  // подписи тока
+  g.fillStyle='#3fb950'; g.font='bold 13px sans-serif';
+  g.fillText('I = '+(Itot*1000).toFixed(2)+' мА',120,244);
+}
+function zig(g,x1,y1,x2,y2,color){
+  g.strokeStyle=color; g.lineWidth=2; g.beginPath(); g.moveTo(x1,y1);
+  const n=8, horizontal=Math.abs(y2-y1)<Math.abs(x2-x1);
+  for(let i=1;i<n;i++){
+    const t=i/n, x=x1+(x2-x1)*t, y=y1+(y2-y1)*t;
+    const off=(i%2? -6:6);
+    if(horizontal) g.lineTo(x,y+off); else g.lineTo(x+off,y);
+  }
+  g.lineTo(x2,y2); g.stroke();
+}
+
+/* ---------- canvas: график U_R2(R2) ---------- */
+function drawGraph(U,R1,curR2){
+  const c=$('graph'), g=c.getContext('2d');
+  const W=c.width, H=c.height, pad=36;
+  g.clearRect(0,0,W,H);
+  g.strokeStyle='#30363d'; g.lineWidth=1;
+  g.strokeRect(pad,10,W-pad-10,H-pad-10);
+  g.fillStyle='#8b949e'; g.font='11px sans-serif';
+  g.fillText('U_R2, В',4,14); g.fillText('R2, Ом →',W-70,H-8);
+  // оси-подписи
+  g.fillText(U.toFixed(0)+' В',4,24); g.fillText('0',24,H-pad+2);
+  // кривая U_R2 = U * R2/(R1+R2)
+  g.strokeStyle='#58a6ff'; g.lineWidth=2; g.beginPath();
+  const R2max=10000;
+  for(let i=0;i<=100;i++){
+    const r=100+i*(R2max-100)/100;
+    const v=U*r/(R1+r);
+    const x=pad+(W-pad-10)*(i/100);
+    const y=10+(H-pad-10)*(1-v/U);
+    i?g.lineTo(x,y):g.moveTo(x,y);
+  }
+  g.stroke();
+  // текущая точка
+  const v=U*curR2/(R1+curR2);
+  const x=pad+(W-pad-10)*((curR2-100)/(R2max-100));
+  const y=10+(H-pad-10)*(1-v/U);
+  g.fillStyle='#3fb950'; g.beginPath(); g.arc(x,y,5,0,7); g.fill();
+  g.fillStyle='#e6edf3'; g.fillText(v.toFixed(2)+' В',x+8,y-6);
+  // 63% линия — мостик к τ=RC в уроке 02
+  const y63=10+(H-pad-10)*(1-0.632);
+  g.strokeStyle='#d29922'; g.setLineDash([4,4]); g.lineWidth=1;
+  g.beginPath(); g.moveTo(pad,y63); g.lineTo(W-10,y63); g.stroke(); g.setLineDash([]);
+  g.fillStyle='#d29922'; g.fillText('63.2% — порог τ (урок 02)',W-210,y63-6);
+}
+
+/* ================= ТЕСТ ================= */
+const QUIZ=[
+ {q:'1. Батарейка 9 В, резистор 470 Ом. Сколько тока в цепи?',
+  opts:['19.1 мА','4.23 А','0.052 мА','90 мА'], a:0,
+  expl:'I = U/R = 9/470 = 0.0191 А = 19.1 мА. Формула — единственное, что нужно знать: [[закон_ома]].'},
+ {q:'2. Мультиметр в режиме Ω показывает «OL» на резисторе. Что это значит?',
+  opts:['Резистор 0 Ом (КЗ)','Резистор оборван (обрыв)','Напряжение слишком велико','Прибор надо перезапустить'], a:1,
+  expl:'OL = out of limits = сопротивление вне диапазона ≈ ∞ = обрыв. Цепь мертва, напряжение «после» элемента нет. Карта: [[обрыв_и_короткое_замыкание]].'},
+ {q:'3. В последовательной цепи 12В, R1=1к, R2=3к. Сколько падает на R1?',
+  opts:['12 В','3 В','9 В','4 В'], a:1,
+  expl:'Делитель: U_R1 = U·R1/(R1+R2) = 12·1000/(1000+3000) = 12·0.25 = 3 В. На большее сопротивление (R2=3к) падает 9 В — напряжение «делится» пропорционально сопротивлениям.'},
+ {q:'4. Источник 5 В, «нагрузка» показывает 0.4 В. Где почти наверняка КЗ?',
+  opts:['В источнике','Где-то ПОСЛЕ источника, до нагрузки','Нагрузка оборвана','Это нормально для этого узла'], a:1,
+  expl:'КЗ «съедает» почти всё напряжение на себе (R→0, всё падение уходит на путь до КЗ). Оборванная нагрузка дала бы 5 В «вхолостую». См. [[обрыв_и_короткое_замыкание]].'}
+];
+
+let score=0, answered=0;
+function buildQuiz(){
+  const root=$('quiz'); root.innerHTML='';
+  QUIZ.forEach((item,qi)=>{
+    const d=document.createElement('div'); d.className='q';
+    const p=document.createElement('p'); p.textContent=item.q; d.appendChild(p);
+    const opts=document.createElement('div'); opts.className='opts';
+    item.opts.forEach((o,oi)=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick=()=>{
+        if(d.dataset.done) return;
+        d.dataset.done='1'; answered++;
+        if(oi===item.a){ b.classList.add('correct'); score++; }
+        else { b.classList.add('wrong'); opts.children[item.a].classList.add('correct'); }
+        const ex=document.createElement('div'); ex.className='expl show';
+        ex.textContent=(oi===item.a?'✅ Верно. ':'❌ Неверно. ')+item.expl;
+        d.appendChild(ex);
+        $('score').textContent=score;
+        if(answered===QUIZ.length){
+          const fin=document.createElement('p');
+          fin.style.marginTop='14px';
+          fin.innerHTML = score===4
+            ? '<b style="color:#3fb950">🎉 Отлично! 4/4 — фундамент Закона Ома усвоен. Двигайся к уроку 02 (конденсатор).</b>'
+            : '<b style="color:#d29922">Разбери ошибки выше и повтори. Цепь прощает только тех, кто пересчитал дважды.</b>';
+          $('quiz').appendChild(fin);
+        }
+      };
+      opts.appendChild(b);
+    });
+    d.appendChild(opts); root.appendChild(d);
+  });
+}
+buildQuiz(); calc();
+setInterval(()=>{ drawCircuit(+$('U').value,+$('R1').value,+$('R2').value,+$('U').value/(+$('R1').value+ +$('R2').value)); }, 60);
+</script>
+</body>
+</html>
