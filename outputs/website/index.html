@@ -37,24 +37,42 @@
   h2{font-size:1.5rem; margin-bottom:6px;}
   h2 .em{color:var(--accent);}
   .lead{color:var(--muted); margin-bottom:28px; max-width:720px;}
-  /* ── VIDEO CARDS ── */
-  .videos{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;}
+  /* ── VIDEO CARDS (YouTube-style) ── */
+  .videos{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:22px;}
   .vcard{background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:.2s;}
   .vcard:hover{border-color:var(--accent); transform:translateY(-3px);}
-  .vscreen{position:relative; background:#010409; aspect-ratio:16/9;}
+  .vscreen{position:relative; background:#000; aspect-ratio:16/9; overflow:hidden;}
   .vscreen canvas{width:100%; height:100%; display:block;}
-  .vplay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(1,4,9,.35); cursor:pointer; transition:.2s;}
-  .vplay:hover{background:rgba(1,4,9,.15);}
-  .vplay .btn{width:62px; height:62px; border-radius:50%; background:rgba(88,166,255,.92); display:flex; align-items:center; justify-content:center;}
-  .vplay .btn::after{content:''; border-left:18px solid #04101f; border-top:11px solid transparent; border-bottom:11px solid transparent; margin-left:4px;}
+  .vtop{position:absolute; top:0; left:0; right:0; padding:26px 14px 20px; background:linear-gradient(rgba(0,0,0,.78),transparent); font-size:.88rem; font-weight:600; color:#fff; opacity:0; transition:.25s; pointer-events:none; z-index:4;}
+  .vscreen:hover .vtop,.vscreen.playing .vtop{opacity:1;}
+  .vbadge{position:absolute; top:10px; right:10px; z-index:5; font-size:.64rem; background:rgba(0,0,0,.66); color:#9ae6b4; border:1px solid rgba(63,185,80,.55); padding:2px 8px; border-radius:99px; opacity:0; transition:.3s; pointer-events:none;}
+  .vscreen.playing .vbadge{opacity:1;}
+  .vplay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.28); cursor:pointer; transition:.25s; z-index:6;}
+  .vplay .btn{width:68px; height:48px; border-radius:12px; background:rgba(255,0,0,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 22px rgba(0,0,0,.55); transition:.18s;}
+  .vplay .btn::after{content:''; border-left:17px solid #fff; border-top:10px solid transparent; border-bottom:10px solid transparent; margin-left:5px;}
+  .vplay:hover .btn{background:#ff1f1f; transform:scale(1.07);}
   .vplay.hide{opacity:0; pointer-events:none;}
+  .vcontrols{position:absolute; left:0; right:0; bottom:0; padding:26px 12px 7px; background:linear-gradient(transparent,rgba(0,0,0,.88)); z-index:5; opacity:0; transform:translateY(6px); transition:.2s; pointer-events:none;}
+  .vscreen:hover .vcontrols,.vscreen.playing .vcontrols{opacity:1; transform:none; pointer-events:auto;}
+  .vprogress{position:relative; height:14px; display:flex; align-items:center; cursor:pointer;}
+  .vtrack{position:relative; width:100%; height:4px; background:rgba(255,255,255,.28); border-radius:2px; transition:height .15s;}
+  .vprogress:hover .vtrack{height:6px;}
+  .vplayed{position:absolute; left:0; top:0; bottom:0; width:0%; background:#ff0000; border-radius:2px;}
+  .vthumb{position:absolute; top:50%; left:0%; width:13px; height:13px; background:#ff0000; border-radius:50%; transform:translate(-50%,-50%) scale(0); transition:transform .15s; box-shadow:0 0 6px rgba(0,0,0,.6);}
+  .vprogress:hover .vthumb{transform:translate(-50%,-50%) scale(1);}
+  .vrow{display:flex; align-items:center; gap:12px; padding-top:4px;}
+  .vbtn{background:none; border:0; color:#fff; font-size:15px; cursor:pointer; opacity:.92; padding:4px; line-height:1;}
+  .vbtn:hover{opacity:1; transform:scale(1.1);}
+  .vtime{font-size:.74rem; color:#ddd; font-variant-numeric:tabular-nums;}
+  .vrow .spacer{flex:1;}
+  .vcc{font-size:.66rem; font-weight:800; border:1px solid rgba(255,255,255,.65); border-radius:4px; padding:2px 5px; color:#fff;}
+  .vcc.on{background:#fff; color:#000; border-color:#fff;}
+  .vcap{position:absolute; left:6%; right:6%; bottom:56px; text-align:center; z-index:4; pointer-events:none;}
+  .vcap span{display:inline; background:rgba(0,0,0,.84); color:#fff; font-size:.88rem; line-height:1.55; padding:3px 9px; border-radius:4px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+  .vcap.hide{display:none;}
   .vmeta{padding:14px 16px;}
   .vmeta h3{font-size:1rem; margin-bottom:4px;}
   .vmeta p{font-size:.83rem; color:var(--muted);}
-  .vbar{height:4px; background:#21262d; position:relative;}
-  .vbar i{position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--accent); transition:width .1s linear;}
-  .vtime{position:absolute; right:8px; bottom:6px; font-size:.72rem; color:#c9d1d9; background:rgba(1,4,9,.7); padding:1px 7px; border-radius:6px; z-index:3;}
-  .vcap{position:absolute; left:0; right:0; bottom:0; padding:22px 12px 9px; background:linear-gradient(transparent,rgba(1,4,9,.92)); font-size:.85rem; text-align:center; min-height:56px; color:#e6edf3; z-index:2;}
   /* ── LESSON GRID ── */
   .lessons{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
   .lcard{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; position:relative; transition:.2s;}
@@ -135,8 +153,9 @@
 <!-- ═══════════ ВИДЕО-ОБЪЯСНЕНИЯ ═══════════ -->
 <section id="videos">
   <h2>🎬 <span class="em">Видео-объяснения</span></h2>
-  <p class="lead">Три анимированных мини-ролика с субтитрами — работают прямо в браузере,
-    без YouTube и без API. Каждый можно поставить на паузу и перемотать.</p>
+  <p class="lead">Три ролика в стиле YouTube-плеера: <b>голосовое объяснение</b> (Web Speech API),
+    <b>звуковые эффекты переходов</b> (Web Audio API) и <b>правильная схемотехника</b> на кадрах —
+    IEC-резисторы, корректная батарейка, амметр в разрыв цепи. Ноль платных API и внешних файлов.</p>
   <div class="videos" id="videoGrid"></div>
 </section>
 
@@ -262,185 +281,928 @@
   loop();
 })();
 
-/* ═══════════════ ВИДЕО-ПЛЕЕРЫ (canvas-ролики с субтитрами) ═══════════════ */
+/* ═══════════════ ВИДЕО: YouTube-плеер, озвучка, SFX, точная графика ═══════════════ */
+
+/* — синтез звуковых эффектов (Web Audio API, без файлов) — */
+const SFX=(function(){
+  let ctx=null, muted=false;
+  function ac(){
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return null;
+    if(!ctx)ctx=new AC();
+    if(ctx.state==='suspended')ctx.resume();
+    return ctx;
+  }
+  function noise(c,sec){
+    const b=c.createBuffer(1,Math.max(1,(c.sampleRate*sec)|0),c.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1; return b;
+  }
+  const lib={
+    whoosh(c){
+      const src=c.createBufferSource(); src.buffer=noise(c,.5);
+      const f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.1;
+      const t=c.currentTime;
+      f.frequency.setValueAtTime(320,t); f.frequency.exponentialRampToValueAtTime(2600,t+.22);
+      f.frequency.exponentialRampToValueAtTime(220,t+.5);
+      const g=c.createGain();
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.22,t+.05);
+      g.gain.exponentialRampToValueAtTime(.0001,t+.5);
+      src.connect(f); f.connect(g); g.connect(c.destination); src.start(t); src.stop(t+.55);
+    },
+    ding(c){
+      [880,1318.5].forEach((fr,i)=>{
+        const o=c.createOscillator(), g=c.createGain(), t=c.currentTime+i*.07;
+        o.type='sine'; o.frequency.value=fr;
+        g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.2,t+.02);
+        g.gain.exponentialRampToValueAtTime(.0001,t+.9);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+1);
+      });
+    },
+    buzz(c){
+      const o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter(), t=c.currentTime;
+      o.type='square'; o.frequency.value=110; f.type='lowpass'; f.frequency.value=900;
+      g.gain.setValueAtTime(.16,t); g.gain.exponentialRampToValueAtTime(.0001,t+.45);
+      o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.5);
+    },
+    click(c){
+      const o=c.createOscillator(), g=c.createGain(), t=c.currentTime;
+      o.type='square'; o.frequency.value=1500;
+      g.gain.setValueAtTime(.1,t); g.gain.exponentialRampToValueAtTime(.0001,t+.06);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.07);
+    },
+    zap(c){
+      const src=c.createBufferSource(); src.buffer=noise(c,.22);
+      const f=c.createBiquadFilter(); f.type='highpass'; f.frequency.value=2400;
+      const g=c.createGain(), t=c.currentTime;
+      g.gain.setValueAtTime(.3,t); g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+      src.connect(f); f.connect(g); g.connect(c.destination); src.start(t); src.stop(t+.22);
+    },
+    tick(c){
+      const o=c.createOscillator(), g=c.createGain(), t=c.currentTime;
+      o.type='sine'; o.frequency.value=2100;
+      g.gain.setValueAtTime(.05,t); g.gain.exponentialRampToValueAtTime(.0001,t+.04);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.05);
+    }
+  };
+  return {
+    play(name){ if(muted||!name)return; const c=ac(); if(c&&lib[name])try{lib[name](c);}catch(e){} },
+    setMuted(b){ muted=!!b; },
+    get muted(){ return muted; }
+  };
+})();
+
+/* — голос: Web Speech API, русский голос, без API-ключей — */
+const TTS=(function(){
+  const ok='speechSynthesis' in window;
+  let voice=null, enabled=true;
+  function pick(){
+    if(!ok)return;
+    const vs=speechSynthesis.getVoices();
+    voice=vs.find(v=>/^ru(-|_)?/i.test(v.lang))||vs.find(v=>/russian|русск/i.test(v.name))||null;
+  }
+  if(ok){ pick(); speechSynthesis.onvoiceschanged=pick; }
+  return {
+    speak(text){
+      if(!ok||!enabled||!text)return;
+      try{ speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(text);
+        if(voice)u.voice=voice;
+        u.lang='ru-RU'; u.rate=1.02; u.pitch=1;
+        speechSynthesis.speak(u);
+      }catch(e){}
+    },
+    stop(){ if(ok)try{speechSynthesis.cancel();}catch(e){} },
+    setEnabled(b){ enabled=!!b; if(!enabled)this.stop(); },
+    get enabled(){ return enabled; },
+    get hasVoice(){ return !!voice; },
+    get ok(){ return ok; }
+  };
+})();
+
+/* ─────── графические примитивы (правильные символы) ─────── */
+function vbg(g,W,H){
+  g.fillStyle='#070b12'; g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(88,166,255,.055)'; g.lineWidth=1;
+  for(let x=0;x<=W;x+=40){g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,H);g.stroke();}
+  for(let y=0;y<=H;y+=40){g.beginPath();g.moveTo(0,y+.5);g.lineTo(W,y+.5);g.stroke();}
+}
+function ftxt(g,s,x,y,o){
+  o=o||{};
+  g.save();
+  g.globalAlpha=o.alpha===undefined?1:o.alpha;
+  g.fillStyle=o.color||'#e6edf3';
+  g.font=(o.weight||600)+' '+(o.size||20)+'px "Segoe UI",system-ui,sans-serif';
+  g.textAlign=o.align||'left'; g.textBaseline=o.base||'alphabetic';
+  g.fillText(s,x,y);
+  g.restore();
+}
+function wire(g,pts,color,w){
+  g.save(); g.strokeStyle=color||'#9aa4af'; g.lineWidth=w||3; g.lineCap='round'; g.lineJoin='round';
+  g.beginPath(); g.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);
+  g.stroke(); g.restore();
+}
+function segsOf(pts){
+  const s=[]; let L=0;
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i], b=pts[i+1], d=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    s.push({a,b,d,L}); L+=d;
+  }
+  return {s,L};
+}
+function atLen(S,d){
+  d=((d%S.L)+S.L)%S.L;
+  for(const sg of S.s){
+    if(d<=sg.d){
+      const k=sg.d?d/sg.d:0;
+      return [sg.a[0]+(sg.b[0]-sg.a[0])*k, sg.a[1]+(sg.b[1]-sg.a[1])*k,
+              Math.atan2(sg.b[1]-sg.a[1],sg.b[0]-sg.a[0])];
+    }
+    d-=sg.d;
+  }
+  const last=S.s[S.s.length-1];
+  return [last.b[0],last.b[1],0];
+}
+function dot(g,x,y,r,color,glow){
+  if(glow){
+    const gr=g.createRadialGradient(x,y,0,x,y,r*3);
+    gr.addColorStop(0,color.replace(')',',.5)').replace('rgb','rgba'));
+    gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr; g.beginPath(); g.arc(x,y,r*3,0,7); g.fill();
+  }
+  g.fillStyle=color; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+}
+function flowDots(g,pts,n,phase,color,r){
+  const S=segsOf(pts);
+  if(S.L<=0)return;
+  g.save();
+  for(let i=0;i<n;i++){
+    const p=atLen(S,(i/n*S.L+phase)%S.L);
+    dot(g,p[0],p[1],r||5,color||'#3fb950',true);
+  }
+  g.restore();
+}
+function arrowHead(g,x,y,ang,color,size){
+  size=size||9; g.save(); g.fillStyle=color||'#3fb950'; g.translate(x,y); g.rotate(ang);
+  g.beginPath(); g.moveTo(size,0); g.lineTo(-size*.6,size*.62); g.lineTo(-size*.6,-size*.62);
+  g.closePath(); g.fill(); g.restore();
+}
+function battV(g,x,cy,s){ // вертикальная батарейка, + сверху (длинная линия сверху)
+  s=s||1; g.save(); g.lineCap='round';
+  g.strokeStyle='#58a6ff';
+  g.lineWidth=3;
+  g.beginPath(); g.moveTo(x-20*s,cy-8*s); g.lineTo(x+20*s,cy-8*s); g.stroke();   // длинная = +
+  g.lineWidth=8;
+  g.beginPath(); g.moveTo(x-9*s,cy+4*s); g.lineTo(x+9*s,cy+4*s); g.stroke();     // короткая толстая = −
+  ftxt(g,'+',x+26*s,cy-4*s,{size:20*s,color:'#58a6ff',weight:800});
+  ftxt(g,'−',x+26*s,cy+14*s,{size:20*s,color:'#58a6ff',weight:800});
+  g.restore();
+}
+function resH(g,x1,x2,y,label){ // резистор IEC (прямоугольник)
+  const w=Math.min(110,(x2-x1)*.55), h=28, cx=(x1+x2)/2;
+  g.save(); g.strokeStyle='#d29922'; g.fillStyle='#0b111b'; g.lineWidth=3;
+  g.beginPath(); g.moveTo(x1,y); g.lineTo(cx-w/2,y); g.moveTo(cx+w/2,y); g.lineTo(x2,y); g.stroke();
+  g.fillRect(cx-w/2,y-h/2,w,h); g.strokeRect(cx-w/2,y-h/2,w,h);
+  if(label)ftxt(g,label,cx,y-h/2-14,{size:20,color:'#d29922',weight:700,align:'center'});
+  g.restore();
+}
+function resV(g,x,y1,y2,label){
+  const h=Math.min(110,(y2-y1)*.55), w=28, cy=(y1+y2)/2;
+  g.save(); g.strokeStyle='#d29922'; g.fillStyle='#0b111b'; g.lineWidth=3;
+  g.beginPath(); g.moveTo(x,y1); g.lineTo(x,cy-h/2); g.moveTo(x,cy+h/2); g.lineTo(x,y2); g.stroke();
+  g.fillRect(x-w/2,cy-h/2,w,h); g.strokeRect(x-w/2,cy-h/2,w,h);
+  if(label)ftxt(g,label,x+w/2+12,cy+6,{size:19,color:'#d29922',weight:700});
+  g.restore();
+}
+function capV(g,x,y1,y2){ // конденсатор, пластины перпендикулярно проводу
+  const cy=(y1+y2)/2;
+  g.save(); g.strokeStyle='#58a6ff'; g.lineWidth=3.5; g.lineCap='round';
+  g.beginPath(); g.moveTo(x,y1); g.lineTo(x,cy-9); g.moveTo(x,cy+9); g.lineTo(x,y2); g.stroke();
+  g.lineWidth=5;
+  g.beginPath(); g.moveTo(x-24,cy-9); g.lineTo(x+24,cy-9);
+  g.moveTo(x-24,cy+9); g.lineTo(x+24,cy+9); g.stroke();
+  g.restore();
+}
+function capH(g,y,x1,x2){
+  const cx=(x1+x2)/2;
+  g.save(); g.strokeStyle='#58a6ff'; g.lineWidth=3.5; g.lineCap='round';
+  g.beginPath(); g.moveTo(x1,y); g.lineTo(cx-9,y); g.moveTo(cx+9,y); g.lineTo(x2,y); g.stroke();
+  g.lineWidth=5;
+  g.beginPath(); g.moveTo(cx-9,y-24); g.lineTo(cx-9,y+24);
+  g.moveTo(cx+9,y-24); g.lineTo(cx+9,y+24); g.stroke();
+  g.restore();
+}
+function meter(g,x,y,letter,color,val,unit){
+  g.save();
+  g.strokeStyle=color; g.fillStyle='#0b111b'; g.lineWidth=3.5;
+  g.beginPath(); g.arc(x,y,30,0,7); g.fill(); g.stroke();
+  g.fillStyle=color; g.font='800 26px "Segoe UI",sans-serif';
+  g.textAlign='center'; g.textBaseline='middle'; g.fillText(letter,x,y+1);
+  g.textBaseline='alphabetic';
+  if(val!==null&&val!==undefined){
+    g.fillStyle='#3fb950'; g.font='700 24px "Segoe UI",sans-serif';
+    g.fillText(val+(unit?' '+unit:''),x,y+58);
+  }
+  g.restore();
+}
+function scopeGrid(g,x,y,w,h){
+  g.save();
+  g.strokeStyle='#2d333b'; g.lineWidth=2; g.strokeRect(x,y,w,h);
+  g.strokeStyle='rgba(63,185,80,.16)'; g.lineWidth=1;
+  for(let i=1;i<10;i++){const px=x+w*i/10; g.beginPath(); g.moveTo(px,y); g.lineTo(px,y+h); g.stroke();}
+  for(let i=1;i<8;i++){const py=y+h*i/8; g.beginPath(); g.moveTo(x,py); g.lineTo(x+w,py); g.stroke();}
+  g.strokeStyle='rgba(63,185,80,.35)';
+  g.beginPath(); g.moveTo(x+w/2,y); g.lineTo(x+w/2,y+h); g.moveTo(x,y+h/2); g.lineTo(x+w,y+h/2); g.stroke();
+  g.restore();
+}
+function panel(g,x,y,w,h,title,tcolor){
+  g.save();
+  g.fillStyle='rgba(13,17,23,.92)'; g.strokeStyle='#30363d'; g.lineWidth=2;
+  const r=14;
+  g.beginPath(); g.moveTo(x+r,y);
+  g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath();
+  g.fill(); g.stroke();
+  if(title)ftxt(g,title,x+w/2,y+36,{size:22,color:tcolor||'#8b949e',weight:800,align:'center'});
+  g.restore();
+}
+function checkMark(g,x,y,s,color,alpha){
+  g.save(); g.globalAlpha=alpha===undefined?1:alpha;
+  g.strokeStyle=color; g.lineWidth=s*.22; g.lineCap='round'; g.lineJoin='round';
+  g.beginPath(); g.moveTo(x-s*.5,y); g.lineTo(x-s*.12,y+s*.38); g.lineTo(x+s*.55,y-s*.42);
+  g.stroke(); g.restore();
+}
+function crossMark(g,x,y,s,color,alpha){
+  g.save(); g.globalAlpha=alpha===undefined?1:alpha;
+  g.strokeStyle=color; g.lineWidth=s*.2; g.lineCap='round';
+  g.beginPath(); g.moveTo(x-s*.45,y-s*.45); g.lineTo(x+s*.45,y+s*.45);
+  g.moveTo(x+s*.45,y-s*.45); g.lineTo(x-s*.45,y+s*.45);
+  g.stroke(); g.restore();
+}
+
+/* ─────── сцены: ВИДЕО 1 — ЗАКОН ОМА ─────── */
+function ohmPipe(g,W,H,t,fi){
+  const y=310;
+  // труба со сужением
+  g.save(); g.strokeStyle='#484f58'; g.lineWidth=4; g.lineJoin='round';
+  g.beginPath();
+  g.moveTo(120,y-52); g.lineTo(450,y-52); g.lineTo(495,y-16); g.lineTo(575,y-16);
+  g.lineTo(620,y-52); g.lineTo(860,y-52);
+  g.stroke();
+  g.beginPath();
+  g.moveTo(120,y+52); g.lineTo(450,y+52); g.lineTo(495,y+16); g.lineTo(575,y+16);
+  g.lineTo(620,y+52); g.lineTo(860,y+52);
+  g.stroke();
+  g.restore();
+  // вода
+  g.fillStyle='rgba(88,166,255,.14)';
+  g.fillRect(124,y-48,732,96);
+  // частицы
+  for(let i=0;i<16;i++){
+    const x=130+((i*57+t*95)%720);
+    let yy=y+((i%5)-2)*16;
+    if(x>495&&x<575)yy=y+((i%3)-1)*7;
+    dot(g,x,yy,5,'rgba(88,166,255,.9)',false);
+  }
+  // манометр U
+  g.save(); g.strokeStyle='#58a6ff'; g.lineWidth=3;
+  g.beginPath(); g.arc(195,160,46,0,7); g.stroke();
+  const ang=-2.2+Math.sin(t*1.3)*.25+.4;
+  g.beginPath(); g.moveTo(195,160); g.lineTo(195+Math.cos(ang)*34,160+Math.sin(ang)*34); g.stroke();
+  g.restore();
+  ftxt(g,'U = давление',195,235,{size:21,color:'#58a6ff',weight:700,align:'center'});
+  // стрелка к сужению
+  ftxt(g,'R = узкое место',535,120,{size:21,color:'#d29922',weight:700,align:'center'});
+  arrowHead(g,535,135,Math.PI/2,'#d29922',10);
+  // расход справа
+  arrowHead(g,880,y,0,'#3fb950',12);
+  ftxt(g,'I = расход',875,y+80,{size:21,color:'#3fb950',weight:700,align:'center'});
+  ftxt(g,'Давление ÷ узкое место = расход',W/2,470,{size:24,color:'#8b949e',weight:600,align:'center',alpha:fi});
+}
+function ohmCircuit(g,W,H,t,fi,mA){
+  // контур: батарейка слева, резистор сверху, амметр внизу (в разрыв!)
+  const L=170,R=760,T=150,B=410, bx=L;
+  wire(g,[[bx,332],[bx,T],[390,T]]);
+  wire(g,[[530,T],[R,T],[R,B],[470,B]]);
+  wire(g,[[380,B],[bx,B],[bx,346]]);
+  battV(g,bx,338,1.15);
+  resH(g,390,530,T,'R = 1 кОм');
+  // амметр в разрыв нижней ветви
+  meter(g,425,B,'A','#58a6ff',mA!==null?mA.toFixed(2):'0.00','мА');
+  // стрелки тока (от + по внешней цепи)
+  const S=segsOf([[bx,332],[bx,T],[R,T],[R,B],[bx,B],[bx,346]]);
+  const ph=(t*70)%S.L;
+  for(let k=0;k<5;k++){
+    const p=atLen(S,(ph+k*S.L/5)%S.L);
+    arrowHead(g,p[0],p[1],p[2],'#3fb950',9);
+  }
+  flowDots(g,[[bx,332],[bx,T],[390,T],[530,T],[R,T],[R,B],[470,B],[380,B],[bx,B],[bx,346]],
+           10,t*70,'#3fb950',5);
+  ftxt(g,'12 В',bx+40,338,{size:22,color:'#58a6ff',weight:700});
+  ftxt(g,'+ terminal сверху: длинная линия',bx+40,368,{size:15,color:'#8b949e'});
+  if(mA!==null){
+    g.save(); g.fillStyle='rgba(13,17,23,.92)'; g.strokeStyle='#3fb950'; g.lineWidth=2;
+    g.fillRect(300,455,540,58); g.strokeRect(300,455,540,58); g.restore();
+    ftxt(g,'I = 12 В / 1000 Ω = '+mA.toFixed(1)+' мА',570,494,
+      {size:30,color:'#3fb950',weight:800,align:'center'});
+  } else {
+    ftxt(g,'Последовательная цепь: ток одинаков везде',W/2,494,
+      {size:22,color:'#8b949e',weight:600,align:'center',alpha:fi});
+  }
+}
+function ohmOpenShort(g,W,H,t,fi){
+  // левая панель: ОБРЫВ
+  panel(g,50,90,410,360,'ОБРЫВ (разомкнуто)','#8b949e');
+  const pts=[[110,380],[110,200],[230,200]];
+  wire(g,pts); wire(g,[[390,200],[400,200],[400,380],[110,380]]);
+  battV(g,110,290,.8);
+  // разомкнутый ключ
+  g.save(); g.strokeStyle='#d29922'; g.lineWidth=4; g.lineCap='round';
+  g.beginPath(); g.moveTo(230,200); g.lineTo(300,155); g.stroke();
+  g.beginPath(); g.arc(230,200,5,0,7); g.fillStyle='#d29922'; g.fill();
+  g.beginPath(); g.arc(390,200,5,0,7); g.fill(); g.restore();
+  ftxt(g,'ключ разомкнут',275,265,{size:19,color:'#d29922',weight:600,align:'center'});
+  ftxt(g,'I = 0 А',255,330,{size:36,color:'#8b949e',weight:800,align:'center'});
+  ftxt(g,'напряжение есть, тока нет',255,415,{size:18,color:'#8b949e',align:'center'});
+  // правая панель: КЗ
+  panel(g,500,90,410,360,'КОРОТКОЕ ЗАМЫКАНИЕ','#f85149');
+  wire(g,[[560,380],[560,200],[660,200]]);
+  wire(g,[[850,200],[850,380],[560,380]]);
+  battV(g,560,290,.8);
+  // резистор замкнут напрямую: красная вспышка + молнии
+  const fl=.6+.4*Math.sin(t*22);
+  g.save(); g.globalAlpha=fl; g.strokeStyle='#f85149'; g.lineWidth=5;
+  g.beginPath(); g.moveTo(660,200); g.lineTo(850,200); g.stroke();
+  g.restore();
+  g.save(); g.strokeStyle='#ffd33d'; g.lineWidth=3; g.globalAlpha=fl;
+  for(let i=0;i<3;i++){
+    const x=700+i*50, seed=Math.sin(t*30+i*9);
+    g.beginPath(); g.moveTo(x-14,175);
+    g.lineTo(x+seed*8,158); g.lineTo(x-seed*6,142);
+    g.stroke();
+  }
+  g.restore();
+  ftxt(g,'I → перегрузка',755,300,{size:32,color:'#f85149',weight:800,align:'center'});
+  ftxt(g,'предохранитель / ключ сгорят',755,415,{size:18,color:'#f85149',align:'center'});
+  ftxt(g,'Ноль вольт ≠ нет сигнала: сначала прозвонка (Ω)',W/2,495,
+    {size:22,color:'#d29922',weight:700,align:'center',alpha:fi});
+}
+function ohmMeterRules(g,W,H,t,fi){
+  // верно: амметр в разрыв
+  panel(g,50,90,410,360,'Амметр В РАЗРЫВ ✓','#3fb950');
+  wire(g,[[110,300],[210,300]]); wire(g,[[310,300],[400,300],[400,380],[110,380],[110,336]]);
+  wire(g,[[110,264],[110,200],[400,200],[400,300]]);
+  battV(g,110,300,.75);
+  meter(g,260,300,'A','#58a6ff',null);
+  checkMark(g,415,135,44,'#3fb950',Math.min(1,fi*2));
+  ftxt(g,'прибор в цепи,\nток идёт через него',255,405,{size:18,color:'#8b949e',align:'center'});
+  // неверно: амметр поперёк батареи
+  panel(g,500,90,410,360,'Амметр ПОПЁРЁК батареи ✗','#f85149');
+  wire(g,[[560,300],[660,300]]); wire(g,[[760,300],[850,300],[850,380],[560,380],[560,336]]);
+  wire(g,[[560,264],[560,200],[850,200],[850,300]]);
+  battV(g,560,300,.75);
+  meter(g,710,300,'A','#f85149',null);
+  // искра на приборе
+  const fl=.5+.5*Math.sin(t*26);
+  g.save(); g.globalAlpha=fl; g.strokeStyle='#ffd33d'; g.lineWidth=3;
+  for(let i=0;i<4;i++){
+    const a=t*20+i*1.57;
+    g.beginPath(); g.moveTo(710+Math.cos(a)*34,300+Math.sin(a)*34);
+    g.lineTo(710+Math.cos(a)*52,300+Math.sin(a)*52); g.stroke();
+  }
+  g.restore();
+  crossMark(g,815,135,44,'#f85149',Math.min(1,fi*2));
+  ftxt(g,'режим A ≈ провод:\nпредохранитель прибора сгорел',705,405,{size:18,color:'#f85149',align:'center'});
+  ftxt(g,'Правило новичка: сначала думаем, потом щупом',W/2,495,
+    {size:23,color:'#58a6ff',weight:700,align:'center',alpha:fi});
+}
+function drawOhm(g,W,H,t,sc,lt,idx){
+  vbg(g,W,H);
+  const fi=Math.min(1,lt/.4);
+  if(idx===0){
+    ftxt(g,'ЗАКОН ОМА',W/2,H/2-40,{size:60,color:'#58a6ff',weight:800,align:'center',alpha:fi});
+    ftxt(g,'I = U / R',W/2,H/2+50,{size:76,color:'#e6edf3',weight:800,align:'center',alpha:fi});
+    ftxt(g,'вся электроника начинается здесь',W/2,H/2+110,
+      {size:24,color:'#8b949e',weight:600,align:'center',alpha:fi});
+    return;
+  }
+  if(idx===1){ ohmPipe(g,W,H,t,fi); return; }
+  if(idx===2){ ohmCircuit(g,W,H,t,fi,null); return; }
+  if(idx===3){ ohmCircuit(g,W,H,t,fi,12*(1-Math.exp(-lt*2.2))); return; }
+  if(idx===4){ ohmOpenShort(g,W,H,t,fi); return; }
+  if(idx===5){ ohmMeterRules(g,W,H,t,fi); return; }
+  ftxt(g,'I = U / R',W/2,H/2-10,{size:84,color:'#3fb950',weight:800,align:'center',alpha:fi});
+  ftxt(g,'12 В / 1 кОм = 12 мА',W/2,H/2+70,{size:36,color:'#e6edf3',weight:700,align:'center',alpha:fi});
+  ftxt(g,'Урок 02: конденсатор и постоянная времени τ = R × C',W/2,H/2+130,
+    {size:22,color:'#8b949e',weight:600,align:'center',alpha:fi});
+}
+
+/* ─────── сцены: ВИДЕО 2 — RC и τ ─────── */
+function rcGraph(g,W,H,upto,fi,lt){
+  const x0=90, x1=W-70, y0=H-80, y1=70;
+  const X=v=>x0+(v/5.5)*(x1-x0);
+  const Y=v=>y0-(v/1.06)*(y0-y1);
+  // оси
+  wire(g,[[x0,y0],[x1,y0]],'#484f58',2.5);
+  wire(g,[[x0,y0],[x0,y1]],'#484f58',2.5);
+  arrowHead(g,x1,y0,0,'#484f58',9); arrowHead(g,x0,y1,-Math.PI/2,'#484f58',9);
+  ftxt(g,'t, τ →',x1-10,y0+34,{size:18,color:'#8b949e',align:'right'});
+  ftxt(g,'Uc →',x0-10,y1-8,{size:18,color:'#8b949e',align:'right'});
+  // деления по τ
+  for(let k=1;k<=5;k++){
+    g.save(); g.strokeStyle='rgba(139,148,158,.35)'; g.lineWidth=1;
+    g.beginPath(); g.moveTo(X(k),y0); g.lineTo(X(k),y0+8); g.stroke(); g.restore();
+    ftxt(g,k+'τ',X(k),y0+28,{size:17,color:'#8b949e',align:'center'});
+  }
+  // линии 63.2% и 99.3%
+  g.save(); g.setLineDash([7,6]); g.lineWidth=2;
+  g.strokeStyle='rgba(210,153,34,.8)';
+  g.beginPath(); g.moveTo(x0,Y(.632)); g.lineTo(x1,Y(.632)); g.stroke();
+  g.strokeStyle='rgba(63,185,80,.7)';
+  g.beginPath(); g.moveTo(x0,Y(.993)); g.lineTo(x1,Y(.993)); g.stroke();
+  g.restore();
+  ftxt(g,'63.2% = 1τ',x1-6,Y(.632)-10,{size:18,color:'#d29922',weight:700,align:'right'});
+  ftxt(g,'99.3% = 5τ',x1-6,Y(.993)-10,{size:18,color:'#3fb950',weight:700,align:'right'});
+  // кривая
+  g.save(); g.strokeStyle='#58a6ff'; g.lineWidth=4; g.lineCap='round';
+  g.beginPath();
+  const steps=Math.max(2,Math.round(upto*40));
+  for(let i=0;i<=steps;i++){
+    const x=i/40, v=1-Math.exp(-x);
+    i?g.lineTo(X(x),Y(v)):g.moveTo(X(x),Y(v));
+  }
+  g.stroke();
+  const vEnd=1-Math.exp(-upto);
+  dot(g,X(upto),Y(vEnd),8,'#3fb950',true);
+  g.restore();
+  // маркер τ при прохождении
+  if(upto>=1){
+    g.save(); g.strokeStyle='rgba(210,153,34,.9)'; g.lineWidth=2; g.setLineDash([4,4]);
+    g.beginPath(); g.moveTo(X(1),y0); g.lineTo(X(1),Y(.632)); g.stroke(); g.restore();
+  }
+  if(upto>=5.2){
+    g.save(); g.globalAlpha=Math.min(1,(upto-5.2)*4);
+    g.strokeStyle='#3fb950'; g.lineWidth=3;
+    g.strokeRect(W/2-190,96,380,54);
+    ftxt(g,'ЗАРЯД ЗАВЕРШЁН',W/2,133,{size:28,color:'#3fb950',weight:800,align:'center'});
+    g.restore();
+  }
+  ftxt(g,'Uc(t) = U · (1 − e^(−t/τ))',x0+16,y1+4,{size:20,color:'#8b949e',weight:600,alpha:fi});
+}
+function rcTank(g,W,H,t,lt,fi){
+  // батарейка → ключ → R (трубка) → C (бак)
+  wire(g,[[160,420],[160,200],[330,200]]);
+  wire(g,[[430,200],[560,200]]);
+  wire(g,[[560,200],[700,200],[700,300]]);
+  wire(g,[[700,430],[700,470],[160,470],[160,446]]);
+  battV(g,160,432,1);
+  // ключ закрывается
+  const k=Math.min(1,lt/.6);
+  g.save(); g.strokeStyle='#d29922'; g.lineWidth=4; g.lineCap='round';
+  g.beginPath(); g.moveTo(330,200);
+  g.lineTo(330+100*k,200-45*(1-k)); g.stroke();
+  g.beginPath(); g.arc(330,200,5,0,7); g.fillStyle='#d29922'; g.fill();
+  g.beginPath(); g.arc(430,200,5,0,7); g.fill(); g.restore();
+  // резистор IEC
+  resH(g,470,560,200,'');
+  ftxt(g,'R',515,165,{size:22,color:'#d29922',weight:800,align:'center'});
+  // бак-конденсатор
+  g.save(); g.strokeStyle='#58a6ff'; g.lineWidth=4;
+  g.strokeRect(640,300,120,170);
+  const lvl=1-Math.exp(-lt/3);
+  g.fillStyle='rgba(88,166,255,.35)';
+  g.fillRect(644,470-162*lvl,112,162*lvl-4);
+  g.restore();
+  ftxt(g,'C — бак',700,505,{size:20,color:'#58a6ff',weight:700,align:'center'});
+  ftxt(g,'Uc = '+(5*lvl).toFixed(2)+' В',700,285,{size:24,color:'#3fb950',weight:800,align:'center'});
+  // ток: убывает
+  const I=Math.exp(-lt/3);
+  const S=segsOf([[160,432],[160,200],[515,200],[700,200],[700,430],[160,470],[160,446]]);
+  flowDots(g,[[160,432],[160,200],[470,200],[560,200],[700,200],[700,430],[160,470],[160,446]],
+    Math.max(2,Math.round(2+I*8)),t*(30+I*120),'#3fb950',5);
+  ftxt(g,'I = '+ (I*100).toFixed(0) +'% от начального',430,505,
+    {size:22,color:I>.4?'#3fb950':'#d29922',weight:700,align:'center'});
+  ftxt(g,'Ток заряда падает — заряд «не любит рывков»',W/2,110,
+    {size:24,color:'#8b949e',weight:600,align:'center',alpha:fi});
+}
+function rcDigits(g,W,H,lt,fi){
+  // левая панель: живой заряд
+  panel(g,50,90,410,360,'Исправный конденсатор','#3fb950');
+  const U=5*(1-Math.exp(-lt/1.6));
+  g.save(); g.fillStyle='#04120a'; g.strokeStyle='#1f6f3f'; g.lineWidth=3;
+  g.fillRect(110,170,290,110); g.strokeRect(110,170,290,110); g.restore();
+  ftxt(g,U.toFixed(2)+' В',255,245,{size:52,color:'#3fb950',weight:800,align:'center',base:'middle'});
+  ftxt(g,'цифры ползут вверх: 2.3 … 4.1 … 5.0',255,330,
+    {size:18,color:'#8b949e',align:'center'});
+  checkMark(g,415,135,40,'#3fb950',Math.min(1,fi*2));
+  ftxt(g,'нормальный заряд по экспоненте',255,415,{size:18,color:'#3fb950',align:'center'});
+  // правая панель: мёртвый
+  panel(g,500,90,410,360,'ESR вырос → «пила»','#f85149');
+  scopeGrid(g,540,170,330,110);
+  // пила вместо ровного
+  g.save(); g.strokeStyle='#f85149'; g.lineWidth=3; g.beginPath();
+  for(let x=540;x<=870;x+=3){
+    const ph=((x-540)/330*6+lt*1.2)%1;
+    const y=225-(ph*.7+.15)*80;
+    x===540?g.moveTo(x,y):g.lineTo(x,y);
+  }
+  g.stroke(); g.restore();
+  // вздутый электролит
+  g.save(); g.strokeStyle='#f85149'; g.lineWidth=4;
+  g.beginPath(); g.moveTo(640,330); g.lineTo(640,375);
+  g.moveTo(760,330); g.lineTo(760,375); g.stroke();
+  g.strokeRect(640,375,120,55);
+  g.beginPath(); g.moveTo(645,375); g.quadraticCurveTo(700,335,755,375); g.stroke();
+  g.restore();
+  ftxt(g,'вздулась',700,455,{size:18,color:'#f85149',align:'center'});
+  crossMark(g,865,135,40,'#f85149',Math.min(1,fi*2));
+  ftxt(g,'пульсации сотни мВ → менять узел',705,485,{size:17,color:'#f85149',align:'center'});
+  ftxt(g,'Мультиметр не видит ESR — его видит осциллограф',W/2,500,
+    {size:0+22,color:'#d29922',weight:700,align:'center',alpha:fi});
+}
+function drawRC(g,W,H,t,sc,lt,idx){
+  vbg(g,W,H);
+  const fi=Math.min(1,lt/.4);
+  if(idx===0){
+    ftxt(g,'ПОСТОЯННАЯ ВРЕМЕНИ',W/2,H/2-40,{size:54,color:'#58a6ff',weight:800,align:'center',alpha:fi});
+    ftxt(g,'τ = R × C',W/2,H/2+50,{size:76,color:'#e6edf3',weight:800,align:'center',alpha:fi});
+    ftxt(g,'за τ конденсатор проходит 63.2% пути',W/2,H/2+110,
+      {size:24,color:'#8b949e',weight:600,align:'center',alpha:fi});
+    return;
+  }
+  if(idx===1){ rcTank(g,W,H,t,lt,fi); return; }
+  if(idx===2){
+    // экспонента тока
+    panel(g,120,90,720,360,'I(t): ток заряда затухает','#d29922');
+    const x0=180,x1=800,y0=390,y1=160;
+    wire(g,[[x0,y0],[x1,y0]],'#484f58',2); wire(g,[[x0,y0],[x0,y1]],'#484f58',2);
+    g.save(); g.strokeStyle='#58a6ff'; g.lineWidth=4; g.beginPath();
+    for(let i=0;i<=120;i++){
+      const x=i/120*3, v=Math.exp(-x/1.4);
+      const px=x0+(x/3)*(x1-x0), py=y0-(v)*(y0-y1);
+      i?g.lineTo(px,py):g.moveTo(px,py);
+    }
+    g.stroke();
+    const xc=x0+(Math.min(3,lt*.8)/3)*(x1-x0);
+    const vc=Math.exp(-(Math.min(3,lt*.8))/1.4);
+    dot(g,xc,y0-vc*(y0-y1),8,'#3fb950',true);
+    g.restore();
+    ftxt(g,'I(0) = U/R — максимум',x0+16,y1+8,{size:19,color:'#8b949e'});
+    ftxt(g,'I → 0: заряд завершается',x1-8,y0-14,{size:19,color:'#8b949e',align:'right'});
+    ftxt(g,'Конденсатор заряжается тем медленнее, чем больше R или C',
+      W/2,495,{size:23,color:'#58a6ff',weight:700,align:'center',alpha:fi});
+    return;
+  }
+  if(idx===3){ rcGraph(g,W,H,Math.min(2.4,.3+lt*1.0),fi,lt); return; }
+  if(idx===4){ rcGraph(g,W,H,Math.min(5.5,3.1+lt*.9),fi,lt); return; }
+  if(idx===5){ rcDigits(g,W,H,lt,fi); return; }
+  ftxt(g,'τ = R × C',W/2,H/2-10,{size:84,color:'#3fb950',weight:800,align:'center',alpha:fi});
+  ftxt(g,'1τ → 63.2%   ·   5τ → 99.3%',W/2,H/2+70,{size:34,color:'#e6edf3',weight:700,align:'center',alpha:fi});
+  ftxt(g,'Урок 03: диод — клапан с проверкой в режиме диода',W/2,H/2+130,
+    {size:22,color:'#8b949e',weight:600,align:'center',alpha:fi});
+}
+
+/* ─────── сцены: ВИДЕО 3 — ШИМ ─────── */
+function pwmScope(g,W,H,d,lt,label){
+  const x=80,y=90,w=W-160,h=300;
+  scopeGrid(g,x,y,w,h);
+  const yB=y+h-40, amp=h-90;
+  // период
+  const T=w/6.5, phase=(lt*90)%T;
+  g.save(); g.strokeStyle='#58a6ff'; g.lineWidth=4; g.lineJoin='miter';
+  g.beginPath();
+  let first=true;
+  for(let px=x;px<=x+w;px+=2){
+    const lx=((px-x)+phase)%T;
+    const yy=lx<T*d? yB-amp : yB;
+    first?(g.moveTo(px,yy),first=false):g.lineTo(px,yy);
+  }
+  g.stroke();
+  // средняя линия
+  const yAvg=yB-amp*d;
+  g.save(); g.setLineDash([8,6]); g.strokeStyle='#3fb950'; g.lineWidth=2.5;
+  g.beginPath(); g.moveTo(x,yAvg); g.lineTo(x+w,yAvg); g.stroke(); g.restore();
+  // подписи
+  ftxt(g,label,x+24,y+44,{size:34,color:'#d29922',weight:800});
+  ftxt(g,'среднее = d × A',x+w-16,yAvg-12,{size:20,color:'#3fb950',weight:700,align:'right'});
+  ftxt(g,'A',x-14,yB-amp+8,{size:18,color:'#8b949e',align:'right'});
+  ftxt(g,'0',x-14,yB+6,{size:18,color:'#8b949e',align:'right'});
+  ftxt(g,'t →',x+w-8,y+h-10,{size:18,color:'#8b949e',align:'right'});
+  // скобка периода
+  const by=y+h-4;
+  g.save(); g.strokeStyle='#8b949e'; g.lineWidth=1.5;
+  g.beginPath(); g.moveTo(x,by-8); g.lineTo(x,by); g.lineTo(x+T,by); g.lineTo(x+T,by-8); g.stroke();
+  g.restore();
+  ftxt(g,'T',x+T/2,by-6,{size:16,color:'#8b949e',align:'center'});
+}
+function drawPWM(g,W,H,t,sc,lt,idx){
+  vbg(g,W,H);
+  const fi=Math.min(1,lt/.4);
+  if(idx===0){
+    ftxt(g,'ШИМ · PWM',W/2,H/2-40,{size:60,color:'#58a6ff',weight:800,align:'center',alpha:fi});
+    ftxt(g,'энергия в доле времени',W/2,H/2+40,{size:44,color:'#e6edf3',weight:700,align:'center',alpha:fi});
+    ftxt(g,'d = t_открыт / T',W/2,H/2+110,{size:30,color:'#3fb950',weight:700,align:'center',alpha:fi});
+    return;
+  }
+  if(idx===1){
+    // кран + ведро, цикл 10 с, открыт 1 из 10
+    const cyc=lt%10, on=cyc<1;
+    // ведро
+    g.save(); g.strokeStyle='#8b949e'; g.lineWidth=4;
+    g.beginPath(); g.moveTo(600,300); g.lineTo(630,470); g.lineTo(790,470); g.lineTo(820,300); g.stroke();
+    const lvl=Math.min(.92,lt/10*.9);
+    g.fillStyle='rgba(88,166,255,.4)';
+    g.beginPath();
+    g.moveTo(606,470-160*lvl); g.lineTo(626,470); g.lineTo(794,470); g.lineTo(814,470-160*lvl);
+    g.closePath(); g.fill(); g.restore();
+    // кран
+    g.save(); g.strokeStyle='#484f58'; g.lineWidth=8;
+    g.beginPath(); g.moveTo(300,160); g.lineTo(470,160); g.lineTo(470,230); g.stroke();
+    g.strokeStyle='#d29922'; g.lineWidth=6;
+    g.beginPath(); g.moveTo(430,120); g.lineTo(510,120); g.moveTo(470,120); g.lineTo(470,160); g.stroke();
+    g.restore();
+    if(on){
+      g.save(); g.fillStyle='rgba(88,166,255,.85)';
+      g.fillRect(462,232,16,66); g.restore();
+      for(let i=0;i<3;i++){
+        const dy=(240+((lt*260+i*40)%140));
+        dot(g,470,dy,6,'rgba(88,166,255,.9)',false);
+      }
+    }
+    ftxt(g,on?'кран ОТКРЫТ':'кран закрыт',470,330,
+      {size:26,color:on?'#3fb950':'#8b949e',weight:800,align:'center'});
+    // шкала цикла из 10 сегментов
+    for(let i=0;i<10;i++){
+      const sx=140+i*44;
+      g.save();
+      g.fillStyle=i===0?'rgba(88,166,255,.85)':'rgba(139,148,158,.25)';
+      g.strokeStyle='#30363d'; g.lineWidth=1.5;
+      g.fillRect(sx,420,38,34); g.strokeRect(sx,420,38,34);
+      g.restore();
+    }
+    ftxt(g,'1 секунда из 10 = d 10%',330,405,{size:24,color:'#58a6ff',weight:700,align:'center'});
+    ftxt(g,'вода за цикл = 10% от полного потока',W/2,500,
+      {size:23,color:'#8b949e',weight:600,align:'center',alpha:fi});
+    return;
+  }
+  if(idx===2){
+    panel(g,80,90,800,360,'Определение скважности','#d29922');
+    const x=140,w=680,y=300;
+    // полный период — фон
+    g.save(); g.fillStyle='rgba(139,148,158,.2)'; g.strokeStyle='#484f58'; g.lineWidth=2;
+    g.fillRect(x,y-70,w,70); g.strokeRect(x,y-70,w,70);
+    // t_открыт
+    g.fillStyle='rgba(88,166,255,.75)';
+    g.fillRect(x,y-70,w*.3,70);
+    g.restore();
+    ftxt(g,'t_открыт',x+w*.15,y-28,{size:22,color:'#04101f',weight:800,align:'center'});
+    ftxt(g,'t_закрыт',x+w*.65,y-28,{size:22,color:'#c9d1d9',weight:700,align:'center'});
+    // скобки
+    g.save(); g.strokeStyle='#d29922'; g.lineWidth=2;
+    g.beginPath(); g.moveTo(x,y+16); g.lineTo(x,y+28); g.lineTo(x+w,y+28); g.lineTo(x+w,y+16); g.stroke();
+    g.restore();
+    ftxt(g,'T — полный период',x+w/2,y+56,{size:22,color:'#d29922',weight:700,align:'center'});
+    ftxt(g,'d = t_открыт / T = 0.3 → 30%',W/2,175,{size:34,color:'#58a6ff',weight:800,align:'center'});
+    ftxt(g,'U_ср = d × U_ампл',W/2,475,{size:30,color:'#3fb950',weight:700,align:'center',alpha:fi});
+    return;
+  }
+  if(idx===3){ pwmScope(g,W,H,.25,lt,'d = 25% → среднее ¼ A'); return; }
+  if(idx===4){ pwmScope(g,W,H,.5,lt,'d = 50% → среднее ½ A'); return; }
+  if(idx===5){ pwmScope(g,W,H,.75,lt,'d = 75% → среднее ¾ A'); return; }
+  if(idx===6){
+    // RC-фильтр: пила → ровный DC
+    panel(g,60,70,840,170,'до фильтра: прямоугольники','#58a6ff');
+    const T=110, phase=(lt*70)%T;
+    g.save(); g.strokeStyle='#58a6ff'; g.lineWidth=3.5; g.beginPath();
+    let f=true;
+    for(let px=110;px<=850;px+=2){
+      const lx=((px-110)+phase)%T;
+      const yy=lx<T*.5? 130:195;
+      f?(g.moveTo(px,yy),f=false):g.lineTo(px,yy);
+    }
+    g.stroke(); g.restore();
+    // стрелка через RC
+    arrowHead(g,480,262,Math.PI/2,'#d29922',14);
+    g.save(); g.fillStyle='#0b111b'; g.strokeStyle='#d29922'; g.lineWidth=2.5;
+    g.fillRect(370,268,220,56); g.strokeRect(370,268,220,56); g.restore();
+    ftxt(g,'RC-фильтр',480,303,{size:24,color:'#d29922',weight:800,align:'center',base:'middle'});
+    // после фильтра
+    panel(g,60,340,840,150,'после фильтра: ровный DC','#3fb950');
+    g.save(); g.strokeStyle='#3fb950'; g.lineWidth=4; g.beginPath();
+    for(let px=110;px<=850;px+=3){
+      const y=455-Math.sin(px*.05+lt*6)*3;
+      px===110?g.moveTo(px,y):g.lineTo(px,y);
+    }
+    g.stroke(); g.restore();
+    ftxt(g,'U_ср = d × A — без пульсаций',W/2,505,
+      {size:22,color:'#3fb950',weight:700,align:'center',alpha:fi});
+    return;
+  }
+  ftxt(g,'ШИМ → BUCK',W/2,H/2-10,{size:76,color:'#3fb950',weight:800,align:'center',alpha:fi});
+  ftxt(g,'ключ · диод · индуктивность · конденсатор',W/2,H/2+65,
+    {size:30,color:'#e6edf3',weight:700,align:'center',alpha:fi});
+  ftxt(g,'подробно — урок 07',W/2,H/2+125,{size:24,color:'#8b949e',weight:600,align:'center',alpha:fi});
+}
+
+/* ─────── данные роликов: сцены = кадры + голос + SFX ─────── */
 const VIDEOS=[
- {id:'ohm', title:'Закон Ома за 60 секунд', desc:'Давление, узкое место и расход воды — вся формула I=U/R',
-  dur:60, caps:[
-    [0,'Напряжение — это «давление» в цепи.'],
-    [7,'Сопротивление — узкое место в трубе.'],
-    [15,'Ток — то, что в итоге потечёт. I = U / R.'],
-    [25,'12 В на 1 кОм = 12 мА. Считается мгновенно.'],
-    [35,'Убери напряжение — тока нет. Замкни сопротивление — ток рванёт.'],
-    [46,'Мультиметр в режиме A подключается В РАЗРЫВ цепи.'],
-    [54,'А в режиме Ω — только на обесточенной схеме.']]},
- {id:'rc', title:'Конденсатор заряжается по экспоненте', desc:'τ = R × C: 63% за одну постоянную времени',
-  dur:60, caps:[
-    [0,'Конденсатор — водоём. Ток заряда ограничен R.'],
-    [8,'Напряжение растёт не мгновенно — по экспоненте.'],
-    [17,'Постоянная времени τ = R × C.'],
-    [25,'За τ конденсатор проходит 63.2% пути.'],
-    [34,'За 5τ — 99.3%. Процесс можно считать завершённым.'],
-    [44,'Мультиметр покажет ползущие цифры: 2.3 … 4.1 … 5.0 В.'],
-    [53,'Напряжение «не копится»? Ищи утечку — вздутие электролита.']]},
- {id:'pwm', title:'ШИМ: энергия в доле времени', desc:'Скважность 25% / 50% / 75% и осциллограммы',
-  dur:60, caps:[
-    [0,'Кран открыт 1 секунду из 10 — ведро получит 10%.'],
-    [9,'Среднее напряжение = доля открытого времени × амплитуда.'],
-    [19,'Это и есть скважность: d = t_открыт / T.'],
-    [28,'На осциллографе — прямоугольники. 25% … 50% … 75%.'],
-    [40,'После RC-фильтра пила превращается в ровный DC.'],
-    [50,'Так работает любой импульсный блок питания.'],
-    [56,'Следующий шаг — топология Buck. Урок 07.']]}
+ {id:'ohm', title:'Закон Ома за 60 секунд',
+  desc:'Давление, узкое место и расход — вся формула I = U/R. Озвучка + звук + точные символы.',
+  dur:60, draw:drawOhm,
+  scenes:[
+   {t:0,  cap:'Закон Ома: I = U / R', say:'Закон Ома. Ток равен напряжению, делённому на сопротивление.', fx:'ding'},
+   {t:7,  cap:'Напряжение — давление, сопротивление — узкое место', say:'Напряжение — это давление в цепи. Сопротивление — узкое место в трубе. А ток — то, что в итоге потечёт.', fx:'whoosh'},
+   {t:16, cap:'Последовательная цепь: 12 В, 1 кОм, ток одинаков везде', say:'Двенадцать вольт и резистор в один килоом. В последовательной цепи ток одинаков в каждой точке.', fx:'whoosh'},
+   {t:27, cap:'I = 12 В / 1000 Ω = 12 мА', say:'Двенадцать вольт делить на тысячу ом, умножить на тысячу — получаем двенадцать миллиампер.', fx:'ding'},
+   {t:37, cap:'Обрыв — тока нет. КЗ — ток рвёт!', say:'Разомкни цепь — тока нет. Замкни сопротивление напрямую — ток рванёт, и предохранитель не успеет.', fx:'zap'},
+   {t:47, cap:'Амметр — только в разрыв цепи', say:'Амметр подключается в разрыв цепи. Подключи его поперёк батареи — и прибор сгорит.', fx:'buzz'},
+   {t:55, cap:'I = U / R — фундамент всей электроники', say:'Запомни: ток равен напряжению, делённому на сопротивление. С этого начинается вся электроника.', fx:'ding'}
+  ]},
+ {id:'rc', title:'Конденсатор: τ = R × C',
+  desc:'Заряд по экспоненте: 63.2% за τ, 99.3% за 5τ, и что показывает прибор.',
+  dur:60, draw:drawRC,
+  scenes:[
+   {t:0,  cap:'τ = R × C — постоянная времени', say:'Постоянная времени цепи RC. R умножить на C. За один тау конденсатор проходит шестьдесят три процента.', fx:'ding'},
+   {t:9,  cap:'Конденсатор — бак, резистор — трубка', say:'Конденсатор — бак для заряда. Резистор — узкая трубка, через которую заряд наполняет бак.', fx:'whoosh'},
+   {t:19, cap:'Ток заряда затухает по экспоненте', say:'В момент замыкания ток максимун, потом затухает по экспоненте. Конденсатор заряжается тем медленнее, чем больше сопротивление.', fx:'whoosh'},
+   {t:29, cap:'За τ — 63.2%', say:'За одну постоянную времени напряжение достигает шестьдесят трёх целых двух десятых процента.', fx:'ding'},
+   {t:39, cap:'За 5τ — 99.3%, заряд завершён', say:'Через пять постоянных времени — девяносто девять целых три десятых процента. Заряд завершён.', fx:'whoosh'},
+   {t:49, cap:'Мёртвый электролит: ESR вырос, пошла пила', say:'Если конденсатор вздулся, его внутреннее сопротивление выросло. На осциллографе появится пила. Меняй весь узел.', fx:'buzz'},
+   {t:56, cap:'τ = R × C — дальше диод', say:'Постоянная времени — это язык схемы. Дальше: диод, клапан, который проверяют режимом диода.', fx:'ding'}
+  ]},
+ {id:'pwm', title:'ШИМ: энергия в доле времени',
+  desc:'Скважность 25/50/75%, осциллограф с правильной развёрткой и RC-фильтр.',
+  dur:60, draw:drawPWM,
+  scenes:[
+   {t:0,  cap:'ШИМ: энергия в доле времени', say:'Широтно-импульсная модуляция. Энергия передаётся не постоянным потоком, а долей времени.', fx:'ding'},
+   {t:8,  cap:'Кран открыт 1 секунду из 10 — 10% воды', say:'Открыл кран на секунду из десяти — ведро получит десять процентов воды. Так же работает ШИМ.', fx:'whoosh'},
+   {t:18, cap:'Скважность d = t открыт / T', say:'Скважность — это отношение времени открытого состояния к полному периоду. Среднее напряжение равно скважности на амплитуду.', fx:'whoosh'},
+   {t:28, cap:'Осциллограф: d = 25%', say:'Двадцать пять процентов. Среднее напряжение — четверть амплитуды.', fx:'tick'},
+   {t:36, cap:'d = 50%', say:'Пятьдесят процентов. Среднее — ровно половина амплитуды.', fx:'tick'},
+   {t:44, cap:'d = 75%', say:'Семьдесят пять процентов. Среднее — три четверти амплитуды.', fx:'tick'},
+   {t:52, cap:'RC-фильтр: пила → ровный DC', say:'После RC-фильтра прямоугольники превращаются в ровное постоянное напряжение.', fx:'ding'},
+   {t:57, cap:'Так работает любой БП → урок 07: Buck', say:'Так работает любой импульсный блок питания. Подробнее — в уроке седьмом, топология Buck.', fx:'ding'}
+  ]}
 ];
+
+/* ─────── сборка плееров ─────── */
 (function(){
   const grid=document.getElementById('videoGrid');
+  let active=null;
+  function fmt(s){ return (s/60|0)+':'+String(Math.floor(s%60)).padStart(2,'0'); }
+
   VIDEOS.forEach(v=>{
     const card=document.createElement('div'); card.className='vcard';
-    card.innerHTML=`<div class="vscreen">
-        <canvas width="480" height="270"></canvas>
-        <div class="vtime">0:00 / 1:00</div>
-        <div class="vcap">▶ Нажмите, чтобы смотреть</div>
+    card.innerHTML=`<div class="vscreen" tabindex="0">
+        <canvas width="960" height="540"></canvas>
+        <div class="vtop">${v.title}</div>
+        <div class="vbadge">🎙 озвучка · SFX</div>
+        <div class="vcap"><span>▶ Нажмите, чтобы смотреть</span></div>
         <div class="vplay"><div class="btn"></div></div>
+        <div class="vcontrols">
+          <div class="vprogress"><div class="vtrack"><div class="vplayed"></div><div class="vthumb"></div></div></div>
+          <div class="vrow">
+            <button class="vbtn pbtn" title="Play / Pause">▶</button>
+            <span class="vtime">0:00 / 1:00</span>
+            <span class="spacer"></span>
+            <button class="vbtn mbtn" title="Звук (голос + эффекты)">🔊</button>
+            <button class="vbtn cbtn on" title="Субтитры">CC</button>
+          </div>
+        </div>
       </div>
-      <div class="vbar"><i></i></div>
       <div class="vmeta"><h3>${v.title}</h3><p>${v.desc}</p></div>`;
     grid.appendChild(card);
     setupPlayer(v, card);
   });
 
   function setupPlayer(v, card){
+    const screen=card.querySelector('.vscreen');
     const cv=card.querySelector('canvas'), g=cv.getContext('2d');
-    const play=card.querySelector('.vplay'), cap=card.querySelector('.vcap');
-    const bar=card.querySelector('.vbar i'), time=card.querySelector('.vtime');
-    let t=0, playing=false, last=0, raf=null;
-    play.onclick=()=>{ playing?pause():resume(); };
-    card.querySelector('.vbar').onclick=e=>{
-      const r=e.currentTarget.getBoundingClientRect();
-      t=((e.clientX-r.left)/r.width)*v.dur; draw(); };
-    function resume(){ playing=true; play.classList.add('hide'); last=performance.now(); raf=requestAnimationFrame(step); }
-    function pause(){ playing=false; play.classList.remove('hide'); cancelAnimationFrame(raf); }
-    function step(now){ if(!playing)return; t+=(now-last)/1000; last=now;
-      if(t>=v.dur){ t=v.dur; draw(); pause(); t=0; setTimeout(draw,600); return; }
-      draw(); raf=requestAnimationFrame(step); }
-    function fmt(s){ return (s/60|0)+':'+String(s%60|0).padStart(2,'0'); }
-    function draw(){
-      const W=cv.width, H=cv.height;
-      g.fillStyle='#010409'; g.fillRect(0,0,W,H);
-      if(v.id==='ohm') drawOhm(g,W,H,t,v.dur);
-      if(v.id==='rc')  drawRC(g,W,H,t,v.dur);
-      if(v.id==='pwm') drawPWM(g,W,H,t,v.dur);
-      // субтитр
-      let cur=v.caps[0][1];
-      for(const [s,txt] of v.caps) if(t>=s) cur=txt;
-      cap.textContent=cur;
-      bar.style.width=(t/v.dur*100)+'%';
-      time.textContent=fmt(t)+' / '+fmt(v.dur);
-    }
-    draw();
-  }
+    const bigPlay=card.querySelector('.vplay');
+    const capBox=card.querySelector('.vcap'), capEl=card.querySelector('.vcap span');
+    const track=card.querySelector('.vtrack');
+    const played=card.querySelector('.vplayed'), thumb=card.querySelector('.vthumb');
+    const timeEl=card.querySelector('.vtime');
+    const pbtn=card.querySelector('.pbtn'), mbtn=card.querySelector('.mbtn'), cbtn=card.querySelector('.cbtn');
 
-  /* — сцена 1: закон ома — */
-  function drawOhm(g,W,H,t,dur){
-    const k=t/dur;
-    // батарейка слева
-    g.strokeStyle='#58a6ff'; g.lineWidth=3;
-    g.beginPath(); g.moveTo(60,H/2-26); g.lineTo(60,H/2+26); g.stroke();
-    g.lineWidth=6; g.beginPath(); g.moveTo(74,H/2-14); g.lineTo(74,H/2+14); g.stroke();
-    g.lineWidth=3;
-    g.fillStyle='#58a6ff'; g.font='14px sans-serif';
-    g.fillText('+',84,H/2-16); g.fillText('−',84,H/2+26);
-    g.fillText('12 В',24,H/2+58);
-    // контур
-    g.strokeStyle='#484f58'; g.lineWidth=2;
-    g.beginPath(); g.moveTo(60,H/2-26); g.lineTo(140,H/2-26);
-    g.lineTo(160,H/2-44); g.lineTo(200,H/2-8); g.lineTo(240,H/2-44);
-    g.lineTo(280,H/2-8); g.lineTo(300,H/2-26); g.lineTo(420,H/2-26);
-    g.lineTo(420,H/2+26); g.lineTo(60,H/2+26); g.stroke();
-    g.fillStyle='#d29922'; g.font='15px sans-serif'; g.fillText('R = 1 кОм',185,H/2-56);
-    // электроны
-    const n=8, per=3.4;
-    for(let i=0;i<n;i++){
-      const tt=((t/per)+i/n)%1;
-      const x=60+tt*(420-60);
-      let y;
-      if(x<140)y=H/2-26;
-      else if(x<300)y=H/2-26+Math.sin((x-140)/160*Math.PI)*-14;
-      else y=H/2-26;
-      const yy = x>420? H/2+26 : (tt>0.5? H/2+26 : y);
-      const px =60+tt*360, py = tt<0.5? H/2-26 : H/2+26;
-      g.fillStyle='#3fb950'; g.beginPath(); g.arc(px,py,4,0,7); g.fill();
-    }
-    // результат
-    if(k>0.4){
-      g.fillStyle='#3fb950'; g.font='bold 17px sans-serif';
-      g.fillText('I = 12 В / 1000 Ω = 12 мА',120,H-34);
-    }
-  }
+    // засечки сцен на прогресс-баре (как главы у YouTube)
+    v.scenes.forEach(sc=>{
+      if(sc.t<=0)return;
+      const d=document.createElement('div');
+      d.style.cssText='position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.45);left:'+
+        (sc.t/v.dur*100)+'%';
+      track.appendChild(d);
+    });
 
-  /* — сцена 2: заряд RC — */
-  function drawRC(g,W,H,t,dur){
-    const pad=44, w=W-pad*2, h=H-pad*2;
-    // оси
-    g.strokeStyle='#30363d'; g.lineWidth=1; g.strokeRect(pad,pad,w,h);
-    g.fillStyle='#8b949e'; g.font='11px sans-serif';
-    g.fillText('Uc',8,18); g.fillText('t',W-14,H-12); g.fillText('5 В',8,pad+8);
-    // 63.2%
-    const y63=pad+h*(1-0.632);
-    g.strokeStyle='#d29922'; g.setLineDash([5,4]);
-    g.beginPath(); g.moveTo(pad,y63); g.lineTo(pad+w,y63); g.stroke(); g.setLineDash([]);
-    g.fillStyle='#d29922'; g.fillText('63.2% = τ',pad+w-78,y63-6);
-    // экспонента: сдвиг по времени, чтобы заряд «шёл» в лупе
-    const tau=3.2, local=(t% (tau*2.2));
-    g.strokeStyle='#58a6ff'; g.lineWidth=2.5; g.beginPath();
-    for(let i=0;i<=120;i++){
-      const x=i/120, tt=x*tau*2.2;
-      const v=tt<=local? 1-Math.exp(-tt/tau) : null;
-      if(v===null) break;
-      const px=pad+x*w, py=pad+h*(1-v);
-      i?g.lineTo(px,py):g.moveTo(px,py);
-    }
-    g.stroke();
-    // маркер текущего значения
-    const vNow=1-Math.exp(-local/tau);
-    g.fillStyle='#3fb950'; g.beginPath();
-    g.arc(pad+(local/(tau*2.2))*w, pad+h*(1-vNow),5,0,7); g.fill();
-    if(t>8){
-      g.fillStyle='#e6edf3'; g.font='13px sans-serif';
-      g.fillText('τ = R × C',pad+10,pad+20);
-      g.fillText('Uc(t) = 5 · (1 − e^(−t/τ))',pad+10,pad+40);
-    }
-  }
+    let t=0, playing=false, sceneIdx=-1, raf=0, last=0;
 
-  /* — сцена 3: ШИМ — */
-  function drawPWM(g,W,H,t,dur){
-    const pad=40, w=W-pad*2;
-    // последовательная смена скважности
-    const phases=[[0.25,'d = 25%'],[0.5,'d = 50%'],[0.75,'d = 75%']];
-    const idx=Math.min(2,Math.floor(t/20)), d=phases[idx][0];
-    const y0=H*0.62, amp=H*0.34, T=90;
-    // прямоугольник
-    g.strokeStyle='#58a6ff'; g.lineWidth=3; g.beginPath();
-    let x=pad, up=false;
-    g.moveTo(pad,y0);
-    while(x<pad+w){
-      const on=d*T, off=(1-d)*T;
-      g.lineTo(x, up? y0-amp : y0);
-      x+= up? on : off;
-      up=!up;
+    function sceneAt(tt){
+      let i=0;
+      for(let k=0;k<v.scenes.length;k++) if(tt>=v.scenes[k].t) i=k;
+      return i;
     }
-    g.stroke();
-    // средняя линия
-    g.strokeStyle='#3fb950'; g.setLineDash([6,5]); g.lineWidth=2;
-    const yAvg=y0-amp*d;
-    g.beginPath(); g.moveTo(pad,yAvg); g.lineTo(pad+w,yAvg); g.stroke(); g.setLineDash([]);
-    g.fillStyle='#3fb950'; g.font='13px sans-serif';
-    g.fillText('среднее = d × A',pad+w-130,yAvg-8);
-    // метки
-    g.fillStyle='#d29922'; g.font='bold 16px sans-serif';
-    g.fillText(phases[idx][1],pad,26);
-    g.fillStyle='#8b949e'; g.font='12px sans-serif';
-    g.fillText('осциллограф на свич-ноде',pad,y0+26);
-    g.fillText('T',pad+w-12,y0+26);
+    function applyScene(i,withVoice){
+      sceneIdx=i;
+      const sc=v.scenes[i];
+      capEl.textContent=sc.cap;
+      if(withVoice){
+        SFX.play(sc.fx||'whoosh');
+        if(TTS.enabled) TTS.speak(sc.say||'');
+      }
+    }
+    function drawFrame(){
+      const sc=v.scenes[sceneIdx], lt=t-sc.t;
+      g.clearRect(0,0,cv.width,cv.height);
+      v.draw(g,cv.width,cv.height,t,sc,lt,sceneIdx);
+      const pct=(t/v.dur*100);
+      played.style.width=pct+'%'; thumb.style.left=pct+'%';
+      timeEl.textContent=fmt(t)+' / '+fmt(v.dur);
+    }
+    function loop(now){
+      if(!playing)return;
+      const dt=Math.min(.12,(now-last)/1000); last=now;
+      t+=dt;
+      if(t>=v.dur){
+        t=v.dur;
+        const i=sceneAt(t);
+        if(i!==sceneIdx)applyScene(i,false);
+        drawFrame(); end(); return;
+      }
+      const i=sceneAt(t);
+      if(i!==sceneIdx) applyScene(i,true);
+      drawFrame();
+      raf=requestAnimationFrame(loop);
+    }
+    function play(){
+      if(active&&active!==api) active.pause();
+      active=api;
+      if(t>=v.dur){ t=0; sceneIdx=-1; }
+      playing=true;
+      screen.classList.add('playing');
+      bigPlay.classList.add('hide');
+      pbtn.textContent='⏸';
+      SFX.play('click');
+      const i=sceneAt(t);
+      if(i!==sceneIdx) applyScene(i,true);
+      else if(TTS.enabled) TTS.speak(v.scenes[i].say||'');
+      last=performance.now();
+      cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
+    }
+    function pause(){
+      playing=false;
+      screen.classList.remove('playing');
+      bigPlay.classList.remove('hide');
+      pbtn.textContent='▶';
+      cancelAnimationFrame(raf);
+      TTS.stop();
+    }
+    function end(){
+      pause();
+      capEl.textContent='Конец · нажмите ▶ чтобы повторить';
+      bigPlay.classList.remove('hide');
+    }
+    function seek(tt){
+      t=Math.max(0,Math.min(v.dur,tt));
+      TTS.stop();
+      const i=sceneAt(t);
+      if(i!==sceneIdx){ sceneIdx=i; capEl.textContent=v.scenes[i].cap; }
+      drawFrame();
+      if(playing){
+        SFX.play('tick');
+        if(TTS.enabled) TTS.speak(v.scenes[sceneIdx].say||'');
+      }
+    }
+
+    bigPlay.onclick=()=>{ playing?pause():play(); };
+    pbtn.onclick=e=>{ e.stopPropagation(); playing?pause():play(); };
+    track.parentElement.onclick=e=>{
+      const r=track.getBoundingClientRect();
+      seek(((e.clientX-r.left)/r.width)*v.dur);
+    };
+    mbtn.onclick=e=>{
+      e.stopPropagation();
+      const m=!SFX.muted;
+      SFX.setMuted(m); TTS.setEnabled(!m);
+      mbtn.textContent=m?'🔇':'🔊';
+      if(!m&&!playing){/* ничего */}
+      if(m)TTS.stop();
+      else if(playing&&TTS.enabled)TTS.speak(v.scenes[sceneIdx].say||'');
+    };
+    cbtn.onclick=e=>{
+      e.stopPropagation();
+      cbtn.classList.toggle('on');
+      capBox.classList.toggle('hide',!cbtn.classList.contains('on'));
+    };
+    screen.addEventListener('keydown',e=>{
+      if(e.key===' '){e.preventDefault(); playing?pause():play();}
+      else if(e.key==='ArrowRight'){e.preventDefault(); seek(t+5);}
+      else if(e.key==='ArrowLeft'){e.preventDefault(); seek(t-5);}
+    });
+
+    // стартовый кадр
+    sceneIdx=0;
+    capEl.textContent=v.scenes[0].cap;
+    drawFrame();
+    const api={pause,play};
   }
 })();
 
